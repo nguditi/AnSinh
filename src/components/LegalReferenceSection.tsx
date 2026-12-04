@@ -281,7 +281,7 @@ export const LegalReferenceSection: React.FC<LegalReferenceSectionProps> = ({
             </div>
 
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              <strong>Ghi chú khi chọn mức giả định trên thanh trượt:</strong> Tốc độ tăng danh nghĩa lịch sử đạt khoảng <strong>5,9%–6,3%/năm</strong> (đã bao gồm phần bù lạm phát CPI khoảng 3%/năm). Mức mặc định <strong>3,0%/năm</strong> trong mô phỏng thể hiện kịch bản thận trọng hoặc mức tăng thực tế sau khi trừ trượt giá, bạn có thể bấm chọn mốc <strong>6,0%</strong> để đối chiếu theo tốc độ danh nghĩa giai đoạn 2015–2026.
+              <strong>Ghi chú khi chọn mức giả định trên thanh trượt:</strong> Tốc độ tăng danh nghĩa lịch sử giai đoạn 2015–2026 đạt khoảng <strong>5,9%–6,3%/năm</strong> (đã bao gồm phần bù lạm phát CPI khoảng 3%/năm), nên công cụ đặt mặc định <strong>6,0%/năm</strong> theo dữ liệu lịch sử. Bạn có thể chọn nhanh mốc <strong>3,0%</strong> (kịch bản thận trọng/tăng thực) hoặc <strong>0%</strong> (giữ nguyên danh nghĩa) để đối chiếu độ nhạy.
             </p>
           </div>
         )}

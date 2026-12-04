@@ -23,10 +23,10 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
   return (
     <section
       aria-label="Chỉ số tổng quan"
-      className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden"
+      className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-xl"
     >
       {/* KPI 1: Lương hưu hằng tháng */}
-      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0 rounded-t-[11px] sm:rounded-tr-none sm:rounded-tl-[11px]">
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             Lương hưu hằng tháng
@@ -80,7 +80,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
       </div>
 
       {/* KPI 2: Bảo hiểm xã hội rút 1 lần */}
-      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0 sm:rounded-tr-[11px]">
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             Mức rút một lần
@@ -108,13 +108,20 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
             <>
               <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>Hạn chế rút (Điều 70 Luật 2024)</span>
+              <InfoTooltip
+                title="Hạn chế rút Bảo hiểm xã hội một lần"
+                meaning={result.lumpSumEligibilityNote}
+                whyItExists="Số tiền hiển thị ở trên là mức quy đổi tham khảo theo số tháng đã đóng để bạn đối chiếu với lương hưu, hoặc áp dụng nếu thuộc các trường hợp đặc biệt được phép rút theo quy định."
+                align="right"
+                position="bottom"
+              />
             </>
           )}
         </div>
       </div>
 
       {/* KPI 3: Điểm hòa vốn */}
-      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0 sm:rounded-bl-[11px]">
         <div className="flex items-baseline justify-between gap-3">
           <div className="flex items-center gap-1 min-w-0">
             <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
@@ -124,7 +131,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
               title="Tuổi hòa vốn giữa Lương hưu và Rút một lần"
               meaning={result.breakEvenExplanation}
               whyItExists="Tiền rút một lần nếu mang đi gửi tiết kiệm/đầu tư sẽ tăng theo hàm mũ (lãi kép), trong khi lương hưu chỉ điều chỉnh tăng lũy tiến hằng năm. Khi lãi sinh ra hằng năm vượt mức lương hưu thì tổng lương hưu sẽ không thể đuổi kịp."
-              align="center"
+              align="left"
               position="bottom"
             />
           </div>
@@ -181,7 +188,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
       </div>
 
       {/* KPI 4: Chênh lệch tại tuổi thọ kỳ vọng hoặc Phương án khả dụng */}
-      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0 rounded-b-[11px] sm:rounded-bl-none sm:rounded-br-[11px]">
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             {result.eligibleForPension ? (

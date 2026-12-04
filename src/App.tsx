@@ -37,7 +37,7 @@ const DEFAULT_PARAMS: SimulationParams = {
   postRetirementYears: 0,
   salaryGrowthRate: 3,
   lifeExpectancy: VIETNAM_LIFE_EXPECTANCY.overall,
-  pensionIndexationRate: 3,
+  pensionIndexationRate: 6,
   referenceYieldRate: 5,
   stages: [
     {

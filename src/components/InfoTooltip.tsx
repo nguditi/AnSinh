@@ -20,7 +20,7 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
 
   const alignClass =
     align === 'right'
-      ? 'right-0'
+      ? '-right-14 sm:right-0'
       : align === 'center'
       ? 'left-1/2 -translate-x-1/2'
       : '-left-20 sm:left-0';
