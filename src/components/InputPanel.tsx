@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, RotateCcw } from 'lucide-react';
+import { Plus, Trash2, RotateCcw, Compass, Check } from 'lucide-react';
 import {
   ContributionStage,
   EnrollmentPeriod,
@@ -15,6 +15,7 @@ import {
 } from '../utils/bhxhCalculator';
 import { SliderControl } from './SliderControl';
 import { InfoTooltip } from './InfoTooltip';
+import { TourStepId } from './GuidedTour';
 
 interface InputPanelProps {
   params: SimulationParams;
@@ -22,6 +23,9 @@ interface InputPanelProps {
   onChange: (updater: (prev: SimulationParams) => SimulationParams) => void;
   onReset: () => void;
   onViewPensionHistory?: () => void;
+  activeTourStepId?: TourStepId | null;
+  confirmedTourSteps?: Set<TourStepId>;
+  onStartTour?: () => void;
 }
 
 type PanelGroupFilter = 'all' | 'profile' | 'salary' | 'assumptions';
@@ -32,6 +36,9 @@ export const InputPanel: React.FC<InputPanelProps> = ({
   onChange,
   onReset,
   onViewPensionHistory,
+  activeTourStepId = null,
+  confirmedTourSteps,
+  onStartTour,
 }) => {
   const [activeGroup, setActiveGroup] = useState<PanelGroupFilter>('all');
 
@@ -175,14 +182,33 @@ export const InputPanel: React.FC<InputPanelProps> = ({
     },
   ];
 
-  const showProfile = activeGroup === 'all' || activeGroup === 'profile';
-  const showSalary = activeGroup === 'all' || activeGroup === 'salary';
-  const showAssumptions = activeGroup === 'all' || activeGroup === 'assumptions';
+  const effectiveGroup: PanelGroupFilter = activeTourStepId ? 'all' : activeGroup;
+  const showProfile = effectiveGroup === 'all' || effectiveGroup === 'profile';
+  const showSalary = effectiveGroup === 'all' || effectiveGroup === 'salary';
+  const showAssumptions =
+    effectiveGroup === 'all' || effectiveGroup === 'assumptions';
+
+  const getStepWrapperClass = (stepId: TourStepId) =>
+    activeTourStepId === stepId
+      ? 'px-3 py-2.5 -mx-3 rounded-xl ring-2 ring-teal-600 ring-offset-2 bg-teal-50/45 shadow-[0_0_0_6px_rgba(15,118,110,0.1)] transition-all duration-300 space-y-4'
+      : 'px-3 py-1 -mx-3 rounded-xl transition-all duration-200 space-y-4';
+
+  const renderConfirmedNote = (stepId: TourStepId) => {
+    if (!confirmedTourSteps?.has(stepId) || activeTourStepId === stepId) {
+      return null;
+    }
+    return (
+      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 ml-auto">
+        <Check className="w-3 h-3" />
+        Đã xác nhận
+      </span>
+    );
+  };
 
   return (
     <aside className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
       {/* Header & Reset */}
-      <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div>
           <h2 className="font-display text-lg font-semibold text-slate-900">
             Thông số mô phỏng
@@ -191,14 +217,26 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             Kéo thanh trượt để cập nhật · Di chuột vào (?) để xem giải thích
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Mặc định
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {onStartTour && (
+            <button
+              type="button"
+              onClick={onStartTour}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              Hướng dẫn
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Mặc định
+          </button>
+        </div>
       </div>
 
       {/* Group Filter Tabs so users can jump straight to any parameter group without scrolling */}
@@ -343,82 +381,90 @@ export const InputPanel: React.FC<InputPanelProps> = ({
           1. Hồ sơ cá nhân & Tuổi nghỉ hưu
         </h3>
 
-        {/* Gender */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm font-medium text-slate-700">Giới tính</span>
-            <InfoTooltip
-              title="Giới tính người lao động"
-              meaning="Xác định lộ trình tuổi nghỉ hưu chuẩn và cách tính tỷ lệ hưởng lương hưu theo giới tính."
-              whyItExists="Luật quy định tuổi nghỉ hưu và số năm đóng để đạt mức tối đa 75% khác nhau giữa Nam (35 năm, tuổi trần 62) và Nữ (30 năm, tuổi trần 60)."
-            />
+        {/* Gender + Birth Year (Tour Step 1) */}
+        <div
+          id="tour-step-profile"
+          className={getStepWrapperClass('tour-step-profile')}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-medium text-slate-700">Giới tính</span>
+              <InfoTooltip
+                title="Giới tính người lao động"
+                meaning="Xác định lộ trình tuổi nghỉ hưu chuẩn và cách tính tỷ lệ hưởng lương hưu theo giới tính."
+                whyItExists="Luật quy định tuổi nghỉ hưu và số năm đóng để đạt mức tối đa 75% khác nhau giữa Nam (35 năm, tuổi trần 62) và Nữ (30 năm, tuổi trần 60)."
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              {renderConfirmedNote('tour-step-profile')}
+              <div className="inline-flex p-1 bg-slate-100 rounded-lg">
+                {(
+                  [
+                    {
+                      value: 'male',
+                      label: 'Nam',
+                      hint: 'Tuổi trần 62 tuổi (từ 2028) · Đóng 35 năm đạt tối đa 75%',
+                    },
+                    {
+                      value: 'female',
+                      label: 'Nữ',
+                      hint: 'Tuổi trần 60 tuổi (từ 2035) · Đóng 30 năm đạt tối đa 75%',
+                    },
+                  ] as { value: Gender; label: string; hint: string }[]
+                ).map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    title={opt.hint}
+                    onClick={() => updateField('gender', opt.value)}
+                    className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      params.gender === opt.value
+                        ? 'bg-white text-teal-800 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className="inline-flex p-1 bg-slate-100 rounded-lg">
-            {(
-              [
-                {
-                  value: 'male',
-                  label: 'Nam',
-                  hint: 'Tuổi trần 62 tuổi (từ 2028) · Đóng 35 năm đạt tối đa 75%',
-                },
-                {
-                  value: 'female',
-                  label: 'Nữ',
-                  hint: 'Tuổi trần 60 tuổi (từ 2035) · Đóng 30 năm đạt tối đa 75%',
-                },
-              ] as { value: Gender; label: string; hint: string }[]
-            ).map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                title={opt.hint}
-                onClick={() => updateField('gender', opt.value)}
-                className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  params.gender === opt.value
-                    ? 'bg-white text-teal-800 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
 
-        {/* Birth Year Slider */}
-        <SliderControl
-          id="birth-year-slider"
-          label="Năm sinh"
-          value={params.birthYear}
-          min={1965}
-          max={2005}
-          step={1}
-          displayValue={`${params.birthYear}`}
-          minLabel="1965"
-          subLabel={
-            <>
-              Tuổi nghỉ hưu chuẩn:{' '}
-              <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
-                {result.standardRetireAgeYears} tuổi
-                {result.standardRetireAgeMonths > 0
-                  ? ` ${result.standardRetireAgeMonths} tháng`
-                  : ''}
-              </span>{' '}
-              (năm{' '}
-              <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
-                {result.standardRetireCalendarYear}
-              </span>
-              )
-            </>
-          }
-          tooltip={{
-            meaning:
-              'Năm sinh của bạn dùng để tra cứu lộ trình tăng tuổi nghỉ hưu và tự động gợi ý năm bắt đầu đi làm đóng bảo hiểm ở tuổi 21.',
-            whyItExists:
-              'Theo Nghị định 135/2020/NĐ-CP, người sinh ở các năm khác nhau sẽ có độ tuổi nghỉ hưu chuẩn khác nhau (tăng dần 3 tháng/năm với nam đến 62 tuổi, 4 tháng/năm với nữ đến 60 tuổi).',
-          }}
-          onChange={handleBirthYearChange}
-        />
+          {/* Birth Year Slider */}
+          <SliderControl
+            id="birth-year-slider"
+            label="Năm sinh"
+            value={params.birthYear}
+            min={1965}
+            max={2005}
+            step={1}
+            displayValue={`${params.birthYear}`}
+            minLabel="1965"
+            subLabel={
+              <>
+                Tuổi nghỉ hưu chuẩn:{' '}
+                <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
+                  {result.standardRetireAgeYears} tuổi
+                  {result.standardRetireAgeMonths > 0
+                    ? ` ${result.standardRetireAgeMonths} tháng`
+                    : ''}
+                </span>{' '}
+                (năm{' '}
+                <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
+                  {result.standardRetireCalendarYear}
+                </span>
+                )
+              </>
+            }
+            tooltip={{
+              meaning:
+                'Năm sinh của bạn dùng để tra cứu lộ trình tăng tuổi nghỉ hưu và tự động gợi ý năm bắt đầu đi làm đóng bảo hiểm ở tuổi 21.',
+              whyItExists:
+                'Theo Nghị định 135/2020/NĐ-CP, người sinh ở các năm khác nhau sẽ có độ tuổi nghỉ hưu chuẩn khác nhau (tăng dần 3 tháng/năm với nam đến 62 tuổi, 4 tháng/năm với nữ đến 60 tuổi).',
+            }}
+            onChange={handleBirthYearChange}
+          />
+        </div>
 
         {/* Work condition */}
         <div className="space-y-2">
@@ -487,17 +533,27 @@ export const InputPanel: React.FC<InputPanelProps> = ({
           />
         )}
 
-        {/* Enrollment Date Cut-off */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm font-medium text-slate-700">
-              Mốc tham gia bảo hiểm lần đầu
-            </span>
-            <InfoTooltip
-              title="Mốc tham gia lần đầu (Trước hay Từ 01/07/2025)"
-              meaning="Xác định lần đầu tiên bạn bắt đầu đóng Bảo hiểm xã hội rơi vào trước hay từ ngày Luật Bảo hiểm xã hội năm 2024 có hiệu lực (01/07/2025)."
-              whyItExists="Theo Điều 70 Luật Bảo hiểm xã hội năm 2024, người tham gia từ 01/07/2025 trở đi không còn được rút một lần sau 12 tháng nghỉ việc thông thường (trừ 4 trường hợp đặc biệt như định cư nước ngoài hoặc bệnh hiểm nghèo)."
-            />
+        {/* Enrollment Date Cut-off (Tour Step 2) */}
+        <div
+          id="tour-step-enrollment"
+          className={
+            activeTourStepId === 'tour-step-enrollment'
+              ? 'px-3 py-2.5 -mx-3 rounded-xl ring-2 ring-teal-600 ring-offset-2 bg-teal-50/45 shadow-[0_0_0_6px_rgba(15,118,110,0.1)] transition-all duration-300 space-y-2'
+              : 'px-3 py-1 -mx-3 rounded-xl transition-all duration-200 space-y-2'
+          }
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-medium text-slate-700">
+                Mốc tham gia bảo hiểm lần đầu
+              </span>
+              <InfoTooltip
+                title="Mốc tham gia lần đầu (Trước hay Từ 01/07/2025)"
+                meaning="Xác định lần đầu tiên bạn bắt đầu đóng Bảo hiểm xã hội rơi vào trước hay từ ngày Luật Bảo hiểm xã hội năm 2024 có hiệu lực (01/07/2025)."
+                whyItExists="Theo Điều 70 Luật Bảo hiểm xã hội năm 2024, người tham gia từ 01/07/2025 trở đi không còn được rút một lần sau 12 tháng nghỉ việc thông thường (trừ 4 trường hợp đặc biệt như định cư nước ngoài hoặc bệnh hiểm nghèo)."
+              />
+            </div>
+            {renderConfirmedNote('tour-step-enrollment')}
           </div>
           <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
             {(
@@ -542,101 +598,115 @@ export const InputPanel: React.FC<InputPanelProps> = ({
 
         {params.inputMode === 'quick' ? (
           <>
-            <SliderControl
-              id="salary-slider"
-              label="Mức lương đóng bảo hiểm hiện tại"
-              value={params.monthlySalaryMillion}
-              min={3}
-              max={46.8}
-              step={0.5}
-              displayValue={`${formatNumberVi(params.monthlySalaryMillion, 1)} triệu ₫/tháng`}
-              minLabel="3,0 triệu ₫"
-              maxLabel="46,8 triệu ₫ (mức trần)"
-              tooltip={{
-                meaning:
-                  'Mức tiền lương tháng làm căn cứ trích đóng Bảo hiểm xã hội trên bảng lương (thường bằng lương cơ bản cộng phụ cấp đóng bảo hiểm).',
-                whyItExists:
-                  'Cả lương hưu hằng tháng lẫn tiền rút bảo hiểm một lần đều được tính trực tiếp từ mức bình quân tiền lương đã đóng qua các năm. Mức trần tối đa hiện nay bằng 20 lần mức tham chiếu (46,8 triệu đồng/tháng).',
-              }}
-              onChange={(val) => updateField('monthlySalaryMillion', val)}
-            />
+            <div
+              id="tour-step-salary"
+              className={
+                activeTourStepId === 'tour-step-salary'
+                  ? 'px-3 py-2.5 -mx-3 rounded-xl ring-2 ring-teal-600 ring-offset-2 bg-teal-50/45 shadow-[0_0_0_6px_rgba(15,118,110,0.1)] transition-all duration-300'
+                  : 'px-3 py-1 -mx-3 rounded-xl transition-all duration-200'
+              }
+            >
+              <SliderControl
+                id="salary-slider"
+                label="Mức lương đóng bảo hiểm hiện tại"
+                value={params.monthlySalaryMillion}
+                min={3}
+                max={46.8}
+                step={0.5}
+                displayValue={`${formatNumberVi(params.monthlySalaryMillion, 1)} triệu ₫/tháng`}
+                minLabel="3,0 triệu ₫"
+                maxLabel="46,8 triệu ₫ (mức trần)"
+                tooltip={{
+                  meaning:
+                    'Mức tiền lương tháng làm căn cứ trích đóng Bảo hiểm xã hội trên bảng lương (thường bằng lương cơ bản cộng phụ cấp đóng bảo hiểm).',
+                  whyItExists:
+                    'Cả lương hưu hằng tháng lẫn tiền rút bảo hiểm một lần đều được tính trực tiếp từ mức bình quân tiền lương đã đóng qua các năm. Mức trần tối đa hiện nay bằng 20 lần mức tham chiếu (46,8 triệu đồng/tháng).',
+                }}
+                onChange={(val) => updateField('monthlySalaryMillion', val)}
+              />
+            </div>
 
-            <SliderControl
-              id="years-slider"
-              label="Tổng thời gian đóng bảo hiểm"
-              value={params.totalYears}
-              min={1}
-              max={45}
-              step={0.5}
-              displayValue={`${formatNumberVi(params.totalYears, 1)} năm`}
-              minLabel="1 năm"
-              subLabel={
-                params.totalYears >= 15 ? (
-                  <>
-                    Đạt ngưỡng tối thiểu 15 năm (tỷ lệ hưởng{' '}
-                    <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
-                      {formatNumberVi(result.pensionRatePercent, 1)}%
+            <div
+              id="tour-step-tenure"
+              className={getStepWrapperClass('tour-step-tenure')}
+            >
+              <SliderControl
+                id="years-slider"
+                label="Tổng thời gian đóng bảo hiểm"
+                value={params.totalYears}
+                min={1}
+                max={45}
+                step={0.5}
+                displayValue={`${formatNumberVi(params.totalYears, 1)} năm`}
+                minLabel="1 năm"
+                subLabel={
+                  params.totalYears >= 15 ? (
+                    <>
+                      Đạt ngưỡng tối thiểu 15 năm (tỷ lệ hưởng{' '}
+                      <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
+                        {formatNumberVi(result.pensionRatePercent, 1)}%
+                      </span>
+                      )
+                    </>
+                  ) : (
+                    <span className="text-[13px] font-semibold text-amber-700">
+                      Chưa đủ tối thiểu 15 năm để hưởng lương hưu
                     </span>
-                    )
-                  </>
-                ) : (
-                  <span className="text-[13px] font-semibold text-amber-700">
-                    Chưa đủ tối thiểu 15 năm để hưởng lương hưu
-                  </span>
-                )
-              }
-              tooltip={{
-                meaning:
-                  'Tổng số năm bạn tham gia đóng Bảo hiểm xã hội cộng dồn (kể cả đóng ngắt quãng).',
-                whyItExists:
-                  'Luật Bảo hiểm xã hội năm 2024 giảm điều kiện tối thiểu để nhận lương hưu từ 20 năm xuống còn 15 năm. Đóng càng lâu thì tỷ lệ hưởng lương hưu (tối đa 75%) và số tiền rút một lần càng tăng.',
-              }}
-              onChange={(val) => updateField('totalYears', val)}
-            />
+                  )
+                }
+                tooltip={{
+                  meaning:
+                    'Tổng số năm bạn tham gia đóng Bảo hiểm xã hội cộng dồn (kể cả đóng ngắt quãng).',
+                  whyItExists:
+                    'Luật Bảo hiểm xã hội năm 2024 giảm điều kiện tối thiểu để nhận lương hưu từ 20 năm xuống còn 15 năm. Đóng càng lâu thì tỷ lệ hưởng lương hưu (tối đa 75%) và số tiền rút một lần càng tăng.',
+                }}
+                onChange={(val) => updateField('totalYears', val)}
+              />
 
-            <SliderControl
-              id="start-year-slider"
-              label="Năm bắt đầu đóng bảo hiểm"
-              value={params.startYear}
-              min={1986}
-              max={2026}
-              step={1}
-              displayValue={
-                <>
-                  {params.startYear}{' '}
-                  <span className="text-teal-800">
-                    ({result.contributionStartAge} tuổi)
-                  </span>
-                </>
-              }
-              minLabel="1986"
-              subLabel={
-                <>
-                  Trước 2014:{' '}
-                  <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
-                    {formatNumberVi(result.yearsBefore2014, 1)} năm
-                  </span>{' '}
-                  · Từ 2014:{' '}
-                  <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
-                    {formatNumberVi(result.yearsFrom2014, 1)} năm
-                  </span>
-                </>
-              }
-              tooltip={{
-                meaning:
-                  'Năm đầu tiên bạn bắt đầu tham gia đóng bảo hiểm. Kết hợp với tổng số năm đóng để tính chính xác năm và độ tuổi bạn ngừng đóng.',
-                whyItExists:
-                  'Có 2 lý do quan trọng: (1) Luật tính mức rút 1 lần khác nhau giữa giai đoạn trước 2014 (1,5 tháng/năm) và từ 2014 trở đi (2,0 tháng/năm); (2) Nếu bạn ngừng đóng trước tuổi nghỉ hưu, biểu đồ sẽ mô phỏng giai đoạn chờ bảo lưu đến tuổi hưu.',
-              }}
-              onChange={(val) => {
-                onChange((prev) => ({
-                  ...prev,
-                  startYear: val,
-                  enrollmentPeriod:
-                    val >= 2026 ? 'from_2025_07' : 'before_2025_07',
-                }));
-              }}
-            />
+              <SliderControl
+                id="start-year-slider"
+                label="Năm bắt đầu đóng bảo hiểm"
+                value={params.startYear}
+                min={1986}
+                max={2026}
+                step={1}
+                displayValue={
+                  <>
+                    {params.startYear}{' '}
+                    <span className="text-teal-800">
+                      ({result.contributionStartAge} tuổi)
+                    </span>
+                  </>
+                }
+                minLabel="1986"
+                subLabel={
+                  <>
+                    Trước 2014:{' '}
+                    <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
+                      {formatNumberVi(result.yearsBefore2014, 1)} năm
+                    </span>{' '}
+                    · Từ 2014:{' '}
+                    <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
+                      {formatNumberVi(result.yearsFrom2014, 1)} năm
+                    </span>
+                  </>
+                }
+                tooltip={{
+                  meaning:
+                    'Năm đầu tiên bạn bắt đầu tham gia đóng bảo hiểm. Kết hợp với tổng số năm đóng để tính chính xác năm và độ tuổi bạn ngừng đóng.',
+                  whyItExists:
+                    'Có 2 lý do quan trọng: (1) Luật tính mức rút 1 lần khác nhau giữa giai đoạn trước 2014 (1,5 tháng/năm) và từ 2014 trở đi (2,0 tháng/năm); (2) Nếu bạn ngừng đóng trước tuổi nghỉ hưu, biểu đồ sẽ mô phỏng giai đoạn chờ bảo lưu đến tuổi hưu.',
+                }}
+                onChange={(val) => {
+                  onChange((prev) => ({
+                    ...prev,
+                    startYear: val,
+                    enrollmentPeriod:
+                      val >= 2026 ? 'from_2025_07' : 'before_2025_07',
+                  }));
+                }}
+              />
+            </div>
 
             {/* Early stop / Visual Timeline Readout Card */}
             {(() => {
@@ -812,93 +882,101 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               );
             })()}
 
-            {/* Sector */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm font-medium text-slate-700">
-                  Khu vực tính bình quân tiền lương
-                </span>
-                <InfoTooltip
-                  title="Khu vực làm việc (Tư nhân hay Nhà nước)"
-                  meaning="Chọn cách tính mức bình quân tiền lương đóng bảo hiểm dựa trên doanh nghiệp tư nhân hay cơ quan Nhà nước hưởng lương theo ngạch bậc."
-                  whyItExists="Người lao động khu vực Tư nhân luôn tính bình quân toàn bộ quá trình đóng. Người hưởng lương Nhà nước (tham gia trước năm 2025) được tính bình quân 5 đến 20 năm cuối trước khi nghỉ hưu."
-                />
+            {/* Sector + Salary Growth (Tour Step 5) */}
+            <div
+              id="tour-step-sector"
+              className={getStepWrapperClass('tour-step-sector')}
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm font-medium text-slate-700">
+                      Khu vực tính bình quân tiền lương
+                    </span>
+                    <InfoTooltip
+                      title="Khu vực làm việc (Tư nhân hay Nhà nước)"
+                      meaning="Chọn cách tính mức bình quân tiền lương đóng bảo hiểm dựa trên doanh nghiệp tư nhân hay cơ quan Nhà nước hưởng lương theo ngạch bậc."
+                      whyItExists="Người lao động khu vực Tư nhân luôn tính bình quân toàn bộ quá trình đóng. Người hưởng lương Nhà nước (tham gia trước năm 2025) được tính bình quân 5 đến 20 năm cuối trước khi nghỉ hưu."
+                    />
+                  </div>
+                  {renderConfirmedNote('tour-step-sector')}
+                </div>
+                <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+                  {(
+                    [
+                      {
+                        value: 'private',
+                        label: 'Tư nhân (Toàn bộ)',
+                        hint: 'Tính bình quân toàn bộ số tháng đã đóng từ đầu đến cuối',
+                      },
+                      {
+                        value: 'state',
+                        label: 'Nhà nước (Cuối kỳ)',
+                        hint: 'Tính bình quân 5, 6, 8, 10, 15 hoặc 20 năm cuối tùy năm vào biên chế',
+                      },
+                    ] as { value: SalarySector; label: string; hint: string }[]
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      title={opt.hint}
+                      onClick={() => updateField('sector', opt.value)}
+                      className={`px-2 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        params.sector === opt.value
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
-                {(
-                  [
-                    {
-                      value: 'private',
-                      label: 'Tư nhân (Toàn bộ)',
-                      hint: 'Tính bình quân toàn bộ số tháng đã đóng từ đầu đến cuối',
-                    },
-                    {
-                      value: 'state',
-                      label: 'Nhà nước (Cuối kỳ)',
-                      hint: 'Tính bình quân 5, 6, 8, 10, 15 hoặc 20 năm cuối tùy năm vào biên chế',
-                    },
-                  ] as { value: SalarySector; label: string; hint: string }[]
-                ).map((opt) => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    title={opt.hint}
-                    onClick={() => updateField('sector', opt.value)}
-                    className={`px-2 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      params.sector === opt.value
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
 
-            {params.sector === 'state' && (
+              {params.sector === 'state' && (
+                <SliderControl
+                  id="state-join-slider"
+                  label="Năm vào biên chế Nhà nước"
+                  value={params.stateJoinYear}
+                  min={1990}
+                  max={2026}
+                  step={1}
+                  displayValue={`${params.stateJoinYear}`}
+                  minLabel="1990"
+                  subLabel={
+                    <span className="text-[13px] font-semibold text-teal-800">
+                      {result.stateAveragingWindowLabel}
+                    </span>
+                  }
+                  tooltip={{
+                    meaning:
+                      'Mốc năm bắt đầu đóng bảo hiểm theo chế độ tiền lương do Nhà nước quy định.',
+                    whyItExists:
+                      'Theo Nghị định 158/2025/NĐ-CP và Thông tư 12/2025/TT-BNV, mốc này quyết định số năm cuối được lấy để tính mức bình quân tiền lương (từ 5 năm cuối nếu trước 1995 cho đến toàn bộ quá trình nếu từ năm 2025).',
+                  }}
+                  onChange={(val) => updateField('stateJoinYear', val)}
+                />
+              )}
+
               <SliderControl
-                id="state-join-slider"
-                label="Năm vào biên chế Nhà nước"
-                value={params.stateJoinYear}
-                min={1990}
-                max={2026}
-                step={1}
-                displayValue={`${params.stateJoinYear}`}
-                minLabel="1990"
-                subLabel={
-                  <span className="text-[13px] font-semibold text-teal-800">
-                    {result.stateAveragingWindowLabel}
-                  </span>
-                }
+                id="salary-growth-slider"
+                label="Tăng lương thực tế qua các năm"
+                value={params.salaryGrowthRate}
+                min={0}
+                max={10}
+                step={0.5}
+                displayValue={`${formatNumberVi(params.salaryGrowthRate, 1)}%/năm`}
+                minLabel="0%"
+                maxLabel="10%"
                 tooltip={{
                   meaning:
-                    'Mốc năm bắt đầu đóng bảo hiểm theo chế độ tiền lương do Nhà nước quy định.',
+                    'Tốc độ tăng lương thực tế bình quân mỗi năm trong giai đoạn đã đi làm trước năm hiện tại (quy đổi về mặt bằng giá năm 2026).',
                   whyItExists:
-                    'Theo Nghị định 158/2025/NĐ-CP và Thông tư 12/2025/TT-BNV, mốc này quyết định số năm cuối được lấy để tính mức bình quân tiền lương (từ 5 năm cuối nếu trước 1995 cho đến toàn bộ quá trình nếu từ năm 2025).',
+                    'Mức lương những năm đầu đi làm thường thấp hơn hiện tại; các năm tương lai được giữ theo mặt bằng giá hiện hành năm 2026 để đối chiếu công bằng với mức lương hiện tại và tránh lương hưu bị phình cao bất hợp lý do lạm phát tương lai.',
                 }}
-                onChange={(val) => updateField('stateJoinYear', val)}
+                onChange={(val) => updateField('salaryGrowthRate', val)}
               />
-            )}
-
-            <SliderControl
-              id="salary-growth-slider"
-              label="Tăng lương thực tế qua các năm"
-              value={params.salaryGrowthRate}
-              min={0}
-              max={10}
-              step={0.5}
-              displayValue={`${formatNumberVi(params.salaryGrowthRate, 1)}%/năm`}
-              minLabel="0%"
-              maxLabel="10%"
-              tooltip={{
-                meaning:
-                  'Tốc độ tăng lương thực tế bình quân mỗi năm trong giai đoạn đã đi làm trước năm hiện tại (quy đổi về mặt bằng giá năm 2026).',
-                whyItExists:
-                  'Mức lương những năm đầu đi làm thường thấp hơn hiện tại; các năm tương lai được giữ theo mặt bằng giá hiện hành năm 2026 để đối chiếu công bằng với mức lương hiện tại và tránh lương hưu bị phình cao bất hợp lý do lạm phát tương lai.',
-              }}
-              onChange={(val) => updateField('salaryGrowthRate', val)}
-            />
+            </div>
 
             {result.roundedYears > ceilingYears && (
               <SliderControl
@@ -1066,12 +1144,20 @@ export const InputPanel: React.FC<InputPanelProps> = ({
       </div>
       )}
 
-      {/* Group 3: Giả định dự phóng & So sánh */}
+      {/* Group 3: Giả định dự phóng & So sánh (Tour Step 6) */}
       {showAssumptions && (
-      <div className="space-y-4 pt-4 border-t border-slate-100">
-        <h3 className="text-xs font-semibold text-slate-800">
-          3. Giả định tài chính để đối chiếu công bằng
-        </h3>
+      <div
+        id="tour-step-assumptions"
+        className={`pt-4 border-t border-slate-100 ${getStepWrapperClass(
+          'tour-step-assumptions'
+        )}`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xs font-semibold text-slate-800">
+            3. Giả định tài chính để đối chiếu công bằng
+          </h3>
+          {renderConfirmedNote('tour-step-assumptions')}
+        </div>
 
         <div className="space-y-2">
           <SliderControl

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { ArrowUp, Download } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUp, Compass, Download } from 'lucide-react';
 import {
   SimulationParams,
   formatMillionVnd,
@@ -13,6 +13,14 @@ import { KpiSummaryStrip } from './components/KpiSummaryStrip';
 import { ComparisonCharts } from './components/ComparisonCharts';
 import { ResultsComparisonTable } from './components/ResultsComparisonTable';
 import { LegalReferenceSection, ReferenceTab } from './components/LegalReferenceSection';
+import {
+  GuidedTour,
+  TOUR_STEPS,
+  TourStatus,
+  TourStepId,
+} from './components/GuidedTour';
+
+const TOUR_STORAGE_KEY = 'ansinh_bhxh_onboarding_done_v1';
 
 const DEFAULT_PARAMS: SimulationParams = {
   inputMode: 'quick',
@@ -62,6 +70,93 @@ const DEFAULT_PARAMS: SimulationParams = {
 export function App() {
   const [params, setParams] = useState<SimulationParams>(DEFAULT_PARAMS);
   const [legalTab, setLegalTab] = useState<ReferenceTab>('citations');
+  const [tourStatus, setTourStatus] = useState<TourStatus>('closed');
+  const [tourStepIndex, setTourStepIndex] = useState<number>(0);
+  const [confirmedTourSteps, setConfirmedTourSteps] = useState<Set<TourStepId>>(
+    () => new Set()
+  );
+
+  useEffect(() => {
+    try {
+      const done = window.localStorage.getItem(TOUR_STORAGE_KEY);
+      if (!done) {
+        const timer = window.setTimeout(() => {
+          setTourStatus('prompt');
+        }, 450);
+        return () => window.clearTimeout(timer);
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
+  const markTourSeen = () => {
+    try {
+      window.localStorage.setItem(TOUR_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage restrictions
+    }
+  };
+
+  const ensureModeForStep = (idx: number) => {
+    const stepId = TOUR_STEPS[idx]?.id;
+    if (
+      stepId === 'tour-step-salary' ||
+      stepId === 'tour-step-tenure' ||
+      stepId === 'tour-step-sector'
+    ) {
+      setParams((prev) =>
+        prev.inputMode === 'quick' ? prev : { ...prev, inputMode: 'quick' }
+      );
+    }
+  };
+
+  const handleStartTour = () => {
+    setTourStepIndex(0);
+    setConfirmedTourSteps(new Set());
+    ensureModeForStep(0);
+    setTourStatus('active');
+    markTourSeen();
+  };
+
+  const handleCloseTour = () => {
+    setTourStatus('closed');
+    markTourSeen();
+  };
+
+  const handleNextTourStep = () => {
+    const currentId = TOUR_STEPS[tourStepIndex]?.id;
+    if (currentId) {
+      setConfirmedTourSteps((prev) => {
+        const next = new Set(prev);
+        next.add(currentId);
+        return next;
+      });
+    }
+    if (tourStepIndex >= TOUR_STEPS.length - 1) {
+      setTourStatus('closed');
+      markTourSeen();
+      return;
+    }
+    const nextIdx = tourStepIndex + 1;
+    ensureModeForStep(nextIdx);
+    setTourStepIndex(nextIdx);
+  };
+
+  const handlePrevTourStep = () => {
+    const prevIdx = Math.max(0, tourStepIndex - 1);
+    ensureModeForStep(prevIdx);
+    setTourStepIndex(prevIdx);
+  };
+
+  const handleJumpTourStep = (idx: number) => {
+    const clamped = Math.max(0, Math.min(TOUR_STEPS.length - 1, idx));
+    ensureModeForStep(clamped);
+    setTourStepIndex(clamped);
+  };
+
+  const activeTourStepId =
+    tourStatus === 'active' ? TOUR_STEPS[tourStepIndex]?.id ?? null : null;
 
   const result = useMemo(() => runSimulation(params), [params]);
 
@@ -147,7 +242,16 @@ export function App() {
             </a>
           </nav>
 
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleStartTour}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Hướng dẫn nhập</span>
+              <span className="sm:hidden">Hướng dẫn</span>
+            </button>
             <button
               type="button"
               onClick={handleExportCsv}
@@ -194,10 +298,20 @@ export function App() {
               onChange={setParams}
               onReset={handleReset}
               onViewPensionHistory={handleViewPensionHistory}
+              activeTourStepId={activeTourStepId}
+              confirmedTourSteps={confirmedTourSteps}
+              onStartTour={handleStartTour}
             />
           </div>
 
-          <div className="lg:col-span-7 order-1 lg:order-2 lg:sticky lg:top-20 space-y-4">
+          <div
+            id="tour-step-results"
+            className={`lg:col-span-7 order-1 lg:order-2 lg:sticky lg:top-20 space-y-4 rounded-2xl transition-all duration-300 ${
+              activeTourStepId === 'tour-step-results'
+                ? 'ring-2 ring-teal-600 ring-offset-4 ring-offset-slate-50 shadow-[0_0_0_8px_rgba(15,118,110,0.1)]'
+                : ''
+            }`}
+          >
             <KpiSummaryStrip params={params} result={result} />
             <ComparisonCharts params={params} result={result} />
           </div>
@@ -209,6 +323,19 @@ export function App() {
         {/* Legal References, Lookup Tables & Disclaimer */}
         <LegalReferenceSection activeTab={legalTab} onTabChange={setLegalTab} />
       </main>
+
+      <GuidedTour
+        status={tourStatus}
+        stepIndex={tourStepIndex}
+        confirmedSteps={confirmedTourSteps}
+        params={params}
+        result={result}
+        onStartTour={handleStartTour}
+        onNextStep={handleNextTourStep}
+        onPrevStep={handlePrevTourStep}
+        onJumpToStep={handleJumpTourStep}
+        onCloseTour={handleCloseTour}
+      />
 
       {/* Clean Institutional Footer */}
       <footer className="border-t border-slate-200 bg-white mt-12 pb-20 lg:pb-0">
