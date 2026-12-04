@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import {
   SimulationParams,
   SimulationResult,
-  formatMillionVnd,
   formatNumberVi,
   formatVnd,
 } from '../utils/bhxhCalculator';
@@ -263,19 +262,19 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
               {!result.eligibleForPension ? (
                 <>
                   Thời gian đóng mới đạt{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     {formatNumberVi(result.roundedYears, 1)} năm
                   </span>{' '}
                   (thiếu{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     {formatNumberVi(Math.max(0, 15 - result.roundedYears), 1)} năm
                   </span>{' '}
                   để hưởng lương hưu), nên chỉ áp dụng rút một lần gốc{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     {formatVnd(result.lumpSumVnd)}
                   </span>{' '}
                   từ{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     tuổi {result.lumpSumPayoutAge}
                   </span>
                   .
@@ -283,23 +282,23 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
               ) : result.stoppedEarlyBeforeRetirement ? (
                 <>
                   Bạn ngừng đóng lúc{' '}
-                  <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                     {result.stopContributingAge} tuổi
                   </span>{' '}
                   (sớm{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     {result.waitingYearsBeforeRetirement} năm
                   </span>{' '}
                   trước tuổi hưu{' '}
-                  <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                     {retireAgeRounded} tuổi
                   </span>
                   ). Biểu đồ so sánh việc rút một lần ở{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     tuổi {result.lumpSumPayoutAge}
                   </span>{' '}
                   với việc bảo lưu sổ chờ nhận lương hưu từ{' '}
-                  <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                     tuổi {retireAgeRounded}
                   </span>
                   .
@@ -307,11 +306,11 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
               ) : (
                 <>
                   So sánh tổng số tiền nhận được từ tuổi nghỉ hưu (
-                  <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                     {retireAgeRounded} tuổi
                   </span>
                   ) đến{' '}
-                  <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-slate-900 tabular-nums">
                     {maxAge} tuổi
                   </span>{' '}
                   · Di chuột hoặc nhấn vào biểu đồ để ghim mốc tuổi.
@@ -362,35 +361,35 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
           </div>
 
           {activePoint1 && (
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[13px] tabular-nums bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[13px] tabular-nums bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200">
               <span className="font-bold text-slate-900">
                 {activePoint1.age} tuổi ({activePoint1.calendarYear})
               </span>
               {result.eligibleForPension ? (
                 <>
-                  <span className="text-xs text-slate-500 font-sans">
+                  <span className="text-xs text-slate-500">
                     {activePoint1.phase === 'waiting'
                       ? 'Đang bảo lưu chờ hưu'
                       : 'Đang nhận lương hưu'}
                   </span>
                   <span className="font-bold text-teal-800">
-                    Hưu: {formatMillionVnd(activePoint1.cumulativePension, 0)}
+                    Hưu: {formatVnd(activePoint1.cumulativePension)}
                   </span>
                   <span className="font-bold text-amber-700">
-                    Rút 1 lần: {formatMillionVnd(activePoint1.lumpSumWithYield, 0)}
+                    Rút 1 lần: {formatVnd(activePoint1.lumpSumWithYield)}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="text-xs text-slate-500 font-sans">
+                  <span className="text-xs text-slate-500">
                     Không hưởng hưu
                   </span>
                   <span className="font-bold text-amber-700">
-                    Gốc nhận: {formatMillionVnd(activePoint1.lumpSumNominal, 0)}
+                    Gốc nhận: {formatVnd(activePoint1.lumpSumNominal)}
                   </span>
                   {params.referenceYieldRate > 0 && (
                     <span className="font-semibold text-slate-600">
-                      Nếu gửi lãi: {formatMillionVnd(activePoint1.lumpSumWithYield, 0)}
+                      Nếu gửi lãi: {formatVnd(activePoint1.lumpSumWithYield)}
                     </span>
                   )}
                 </>
@@ -412,7 +411,7 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
                   onClick={() =>
                     setPinnedAge((prev) => (prev === chip.age ? null : chip.age))
                   }
-                  className={`px-2.5 py-1 rounded-md border font-mono font-semibold tabular-nums transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md border font-sans font-semibold tabular-nums transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-teal-700 text-white border-teal-700'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -437,11 +436,11 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
         {!result.eligibleForPension && (
           <div className="mb-3 px-3.5 py-2.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
             Thời gian đóng hiện tại (
-            <span className="font-mono text-sm font-bold text-amber-800 tabular-nums">
+            <span className="font-sans text-sm font-bold text-amber-800 tabular-nums">
               {formatNumberVi(result.roundedYears, 1)} năm
             </span>
             ) chưa đạt ngưỡng tối thiểu <strong className="text-sm">15 năm</strong> theo Luật Bảo hiểm xã hội năm 2024 nên đường lương hưu được triệt tiêu (không phát sinh). Số tiền rút một lần gốc thực nhận là{' '}
-            <span className="font-mono text-sm font-bold text-amber-800 tabular-nums">
+            <span className="font-sans text-sm font-bold text-amber-800 tabular-nums">
               {formatVnd(result.lumpSumVnd)}
             </span>
             . Kéo thanh thời gian đóng lên từ 15 năm để so sánh với lương hưu.
@@ -455,7 +454,7 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
             {result.breakEvenAgeNominal !== null && (
               <span>
                 {' '}Nếu xét theo giá trị gốc không gửi lãi (0%/năm), lương hưu vẫn hòa vốn tại{' '}
-                <strong className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                <strong className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                   {formatNumberVi(result.breakEvenAgeNominal, 1)} tuổi
                 </strong>.
               </span>
@@ -754,26 +753,26 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Minh họa mức rút một lần (cột) và lương hưu hằng tháng (đường) trên cùng mức bình quân tiền lương (
-              <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+              <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                 {formatVnd(result.mbqtlVnd)}
               </span>
               )
             </p>
           </div>
           {activeTenurePoint && (
-            <div className="font-mono text-[13px] tabular-nums bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200 shrink-0">
+            <div className="font-sans text-[13px] tabular-nums bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200 shrink-0">
               <span className="font-bold text-slate-900">
                 Mốc {activeTenurePoint.years} năm:
               </span>{' '}
               <span className={`font-bold ${activeTenurePoint.eligibleForPension ? 'text-teal-800' : 'text-slate-400'}`}>
                 Hưu{' '}
                 {activeTenurePoint.eligibleForPension
-                  ? `${formatMillionVnd(activeTenurePoint.monthlyPensionVnd, 1)}/tháng (${activeTenurePoint.pensionRatePercent}%)`
+                  ? `${formatVnd(activeTenurePoint.monthlyPensionVnd)}/tháng (${activeTenurePoint.pensionRatePercent}%)`
                   : '— (chưa đủ 15 năm)'}
               </span>{' '}
               ·{' '}
               <span className="font-bold text-amber-700">
-                Rút 1 lần {formatMillionVnd(activeTenurePoint.lumpSumVnd, 0)}
+                Rút 1 lần {formatVnd(activeTenurePoint.lumpSumVnd)}
               </span>
             </div>
           )}

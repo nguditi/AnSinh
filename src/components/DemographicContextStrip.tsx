@@ -11,7 +11,7 @@ export const DemographicContextStrip: React.FC = () => {
         {DEMOGRAPHIC_BENCHMARKS.map((item) => (
           <div key={item.id} className="space-y-1">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono text-base font-semibold text-slate-900 tabular-nums">
+              <span className="font-display text-base font-bold text-slate-900 tabular-nums">
                 {item.value}
               </span>
               <span className="text-[11px] text-slate-400 truncate">

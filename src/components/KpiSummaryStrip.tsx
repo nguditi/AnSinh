@@ -3,7 +3,6 @@ import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import {
   SimulationParams,
   SimulationResult,
-  formatMillionVnd,
   formatNumberVi,
   formatVnd,
 } from '../utils/bhxhCalculator';
@@ -24,16 +23,16 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
   return (
     <section
       aria-label="Chỉ số tổng quan"
-      className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 bg-white border border-slate-200 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200"
+      className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden"
     >
       {/* KPI 1: Lương hưu hằng tháng */}
-      <div className="p-4 flex flex-col justify-between gap-2">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-medium text-slate-500">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             Lương hưu hằng tháng
           </span>
           <span
-            className={`font-mono text-sm font-bold tabular-nums whitespace-nowrap ${
+            className={`font-sans text-xs sm:text-[13px] font-bold tabular-nums whitespace-nowrap ${
               result.eligibleForPension ? 'text-teal-800' : 'text-amber-700'
             }`}
           >
@@ -43,7 +42,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
           </span>
         </div>
         <div
-          className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${
+          className={`font-display text-xl sm:text-2xl font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${
             result.eligibleForPension ? 'text-slate-900' : 'text-slate-300'
           }`}
         >
@@ -55,11 +54,11 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
               <CheckCircle2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
               <span>
                 Từ{' '}
-                <span className="font-mono text-[13px] font-bold text-teal-800 tabular-nums">
+                <span className="font-sans text-[13px] font-bold text-teal-800 tabular-nums">
                   {retireAgeRounded} tuổi
                 </span>{' '}
                 (
-                <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
+                <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
                   {formatNumberVi(result.roundedYears, 1)} năm
                 </span>{' '}
                 đóng)
@@ -70,7 +69,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
               <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
               <span>
                 Thiếu{' '}
-                <span className="font-mono text-[13px] font-bold text-amber-700 tabular-nums">
+                <span className="font-sans text-[13px] font-bold text-amber-700 tabular-nums">
                   {formatNumberVi(Math.max(0, 15 - result.roundedYears), 1)} năm
                 </span>{' '}
                 để hưởng hưu
@@ -81,16 +80,16 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
       </div>
 
       {/* KPI 2: Bảo hiểm xã hội rút 1 lần */}
-      <div className="p-4 flex flex-col justify-between gap-2">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-medium text-slate-500">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             Mức rút một lần
           </span>
-          <span className="font-mono text-xs font-bold text-amber-700 tabular-nums whitespace-nowrap">
+          <span className="font-sans text-xs sm:text-[13px] font-bold text-amber-700 tabular-nums whitespace-nowrap">
             {formatNumberVi(result.lumpSumMonthsMultiplier, 2)} tháng lương
           </span>
         </div>
-        <div className="font-mono text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+        <div className="font-display text-xl sm:text-2xl font-bold text-slate-900 tabular-nums tracking-tight whitespace-nowrap truncate">
           {formatVnd(result.lumpSumVnd)}
         </div>
         <div className="flex items-center gap-1.5 text-xs text-slate-600">
@@ -99,7 +98,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
               <CheckCircle2 className="w-3.5 h-3.5 text-slate-600 shrink-0" />
               <span>
                 Nhận từ{' '}
-                <span className="font-mono text-[13px] font-bold text-amber-700 tabular-nums">
+                <span className="font-sans text-[13px] font-bold text-amber-700 tabular-nums">
                   {result.lumpSumPayoutAge} tuổi
                 </span>{' '}
                 (sau 12 tháng nghỉ)
@@ -115,10 +114,10 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
       </div>
 
       {/* KPI 3: Điểm hòa vốn */}
-      <div className="p-4 flex flex-col justify-between gap-2">
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="flex items-center gap-1">
-            <span className="text-[11px] font-medium text-slate-500">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+        <div className="flex items-baseline justify-between gap-3">
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
               Tuổi hòa vốn
             </span>
             <InfoTooltip
@@ -129,14 +128,14 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
               position="bottom"
             />
           </div>
-          <span className="font-mono text-xs font-bold text-slate-500 tabular-nums whitespace-nowrap">
+          <span className="font-sans text-xs font-bold text-slate-500 tabular-nums whitespace-nowrap">
             {result.eligibleForPension
               ? `Lãi ${formatNumberVi(params.referenceYieldRate, 1)}%/năm`
               : 'Không phát sinh'}
           </span>
         </div>
         <div
-          className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${
+          className={`font-display text-xl sm:text-2xl font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${
             !result.eligibleForPension
               ? 'text-slate-300'
               : result.breakEvenImpossibleWithYield
@@ -158,7 +157,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
             <>
               Lãi kép tăng lũy thừa vượt hưu · Gốc 0%:{' '}
               {result.breakEvenAgeNominal !== null ? (
-                <span className="font-mono text-[13px] font-bold text-teal-800 tabular-nums">
+                <span className="font-sans text-[13px] font-bold text-teal-800 tabular-nums">
                   {formatNumberVi(result.breakEvenAgeNominal, 1)} tuổi
                 </span>
               ) : (
@@ -168,12 +167,12 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
           ) : (
             <>
               Sau{' '}
-              <span className="font-mono text-[13px] font-bold text-teal-800 tabular-nums">
+              <span className="font-sans text-[13px] font-bold text-teal-800 tabular-nums">
                 {formatNumberVi(result.breakEvenYearsFromRetireWithYield ?? 0, 1)} năm
               </span>{' '}
-              hưu (gốc 0%:{' '}
-              <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
-                {formatNumberVi(result.breakEvenAgeNominal ?? 0, 1)}t
+              nhận hưu (gốc 0%:{' '}
+              <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
+                {formatNumberVi(result.breakEvenAgeNominal ?? 0, 1)} tuổi
               </span>
               )
             </>
@@ -182,13 +181,13 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
       </div>
 
       {/* KPI 4: Chênh lệch tại tuổi thọ kỳ vọng hoặc Phương án khả dụng */}
-      <div className="p-4 flex flex-col justify-between gap-2">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[11px] font-medium text-slate-500">
+      <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
             {result.eligibleForPension ? (
               <>
                 Đến{' '}
-                <span className="font-mono text-xs font-bold text-slate-800 tabular-nums">
+                <span className="font-sans text-xs font-bold text-slate-800 tabular-nums">
                   {formatNumberVi(params.lifeExpectancy, 1)} tuổi
                 </span>
               </>
@@ -213,27 +212,33 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
           </span>
         </div>
         <div
-          className={`font-mono text-2xl font-bold tabular-nums tracking-tight ${
+          className={`font-display text-xl sm:text-2xl font-bold tabular-nums tracking-tight whitespace-nowrap truncate ${
             !result.eligibleForPension
               ? 'text-amber-700'
               : pensionWins
               ? 'text-teal-700'
               : 'text-amber-700'
           }`}
+          title={
+            result.eligibleForPension
+              ? `${pensionWins ? '+' : ''}${formatVnd(
+                  result.netBenefitDifferenceAtLifeExpectancy
+                )}`
+              : formatVnd(result.lumpSumVnd)
+          }
         >
           {result.eligibleForPension
-            ? `${pensionWins ? '+' : ''}${formatMillionVnd(
-                result.netBenefitDifferenceAtLifeExpectancy,
-                0
+            ? `${pensionWins ? '+' : ''}${formatVnd(
+                result.netBenefitDifferenceAtLifeExpectancy
               )}`
-            : formatMillionVnd(result.lumpSumVnd, 0)}
+            : formatVnd(result.lumpSumVnd)}
         </div>
         <div className="text-xs text-slate-600 tabular-nums">
           {result.eligibleForPension ? (
             <>
               Chưa tính Bảo hiểm y tế (~
-              <span className="font-mono text-[13px] font-bold text-teal-800 tabular-nums">
-                {formatMillionVnd(result.totalBhytValueAtLifeExpectancy, 1)}
+              <span className="font-sans text-[13px] font-bold text-teal-800 tabular-nums">
+                {formatVnd(result.totalBhytValueAtLifeExpectancy)}
               </span>
               )
             </>

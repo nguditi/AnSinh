@@ -72,7 +72,7 @@ export const SliderControl: React.FC<SliderControlProps> = ({
             />
           )}
         </div>
-        <span className="font-mono text-base font-bold text-slate-900 tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-display text-base font-bold text-slate-900 tabular-nums whitespace-nowrap shrink-0">
           {displayValue}
         </span>
       </div>

@@ -19,7 +19,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
 
   const voidCell = (reason: string) => (
     <div className="flex flex-wrap items-baseline gap-1.5 text-slate-400">
-      <span className="font-mono text-base font-bold">—</span>
+      <span className="font-sans text-base font-bold">—</span>
       <span className="text-xs font-normal">({reason})</span>
     </div>
   );
@@ -34,12 +34,12 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       metric: 'Thời gian đóng bảo hiểm quy đổi',
       pensionVal: result.eligibleForPension ? (
         <>
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatNumberVi(result.roundedYears, 1)} năm
           </span>{' '}
           <span className="text-slate-600">
             (
-            <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+            <span className="font-sans text-sm font-bold text-slate-900 tabular-nums">
               {result.totalMonths} tháng
             </span>
             )
@@ -48,10 +48,10 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ) : (
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-baseline gap-1.5 text-slate-400">
-            <span className="font-mono text-base font-bold">—</span>
+            <span className="font-sans text-base font-bold">—</span>
             <span className="text-xs font-medium text-amber-700">
               Thiếu{' '}
-              <span className="font-mono text-[13px] font-bold tabular-nums">
+              <span className="font-sans text-[13px] font-bold tabular-nums">
                 {formatNumberVi(Math.max(0, 15 - result.roundedYears), 1)} năm
               </span>{' '}
               để đủ 15 năm
@@ -59,7 +59,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
           </div>
           <div className="text-xs text-slate-500">
             Hiện có{' '}
-            <span className="font-mono font-semibold text-slate-700 tabular-nums">
+            <span className="font-sans font-semibold text-slate-700 tabular-nums">
               {formatNumberVi(result.roundedYears, 1)} năm
             </span>{' '}
             ({result.totalMonths} tháng)
@@ -69,11 +69,11 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       lumpSumVal: (
         <span className="text-slate-600">
           Trước 2014:{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {formatNumberVi(result.yearsBefore2014, 1)} năm
           </span>{' '}
           · Từ 2014 trở đi:{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {formatNumberVi(result.yearsFrom2014, 1)} năm
           </span>
         </span>
@@ -83,14 +83,14 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
     {
       metric: 'Mức bình quân tiền lương đóng bảo hiểm xã hội',
       pensionVal: result.eligibleForPension ? (
-        <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+        <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
           {formatVnd(result.mbqtlVnd)}
         </span>
       ) : (
         voidCell('Không tính hưởng hưu')
       ),
       lumpSumVal: (
-        <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+        <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
           {formatVnd(result.mbqtlVnd)}
         </span>
       ),
@@ -100,7 +100,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
             {result.stateAveragingWindowLabel}
           </span>{' '}
           · Hệ số trượt giá trung bình{' '}
-          <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
+          <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
             ×{result.effectiveSlippageMultiplier.toFixed(2)}
           </span>{' '}
           (quy đổi lương quá khứ lúc chốt hồ sơ).
@@ -114,26 +114,26 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ) : result.stoppedEarlyBeforeRetirement ? (
         <span className="text-slate-600">
           Ngừng đóng ở{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {result.stopContributingAge} tuổi
           </span>{' '}
           · Bảo lưu{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {result.waitingYearsBeforeRetirement} năm
           </span>{' '}
           chờ đến{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {retireAgeRounded} tuổi
           </span>
         </span>
       ) : (
         <span className="text-slate-600">
           Đóng đến{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {result.stopContributingAge} tuổi
           </span>{' '}
           · Nhận hưu ngay từ{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {retireAgeRounded} tuổi
           </span>
         </span>
@@ -141,11 +141,11 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       lumpSumVal: (
         <span className="text-slate-600">
           Ngừng đóng ở{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-slate-900 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-slate-900 tabular-nums">
             {result.stopContributingAge} tuổi
           </span>{' '}
           · Rút sau 12 tháng nghỉ việc (từ{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {result.lumpSumPayoutAge} tuổi
           </span>
           )
@@ -163,7 +163,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         <span className="text-slate-600">
           <span className="font-semibold text-teal-800">Đủ điều kiện hưởng</span>{' '}
           (từ đủ 15 năm trở lên) · Nghỉ hưu ở{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             tuổi {formatNumberVi(result.actualRetireAgeDecimal, 1)}
           </span>
         </span>
@@ -187,7 +187,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       metric: 'Công thức và tỷ lệ tính mức hưởng',
       pensionVal: result.eligibleForPension ? (
         <span className="text-slate-600">
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatNumberVi(result.pensionRatePercent, 1)}%
           </span>{' '}
           × Lương bình quân
@@ -195,7 +195,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
             <>
               {' '}
               (đã trừ{' '}
-              <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+              <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                 {result.earlyPenaltyPercent}%
               </span>{' '}
               do nghỉ sớm)
@@ -207,14 +207,14 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ),
       lumpSumVal: result.isUnderOneYearRule ? (
         <span className="text-slate-600">
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700">
             22%
           </span>{' '}
           tổng tiền lương đã đóng (tối đa 2 tháng lương bình quân)
         </span>
       ) : (
         <span className="text-slate-600">
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {formatNumberVi(result.lumpSumMonthsMultiplier, 2)} tháng
           </span>{' '}
           × Lương bình quân
@@ -228,7 +228,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       metric: 'Số tiền nhận tại thời điểm giải quyết chế độ',
       pensionVal: result.eligibleForPension ? (
         <>
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatVnd(result.monthlyPensionVnd)}
           </span>{' '}
           <span className="text-slate-600">/ tháng</span>
@@ -238,7 +238,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ),
       lumpSumVal: (
         <>
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {formatVnd(result.lumpSumVnd)}
           </span>{' '}
           <span className="text-slate-600">(nhận trọn một lần)</span>
@@ -249,7 +249,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         : result.excessOneTimeAllowanceVnd > 0 ? (
           <>
             Được nhận thêm khoản trợ cấp vượt trần 75%:{' '}
-            <span className="font-mono text-[13px] font-bold text-teal-800 tabular-nums">
+            <span className="font-sans text-[13px] font-bold text-teal-800 tabular-nums">
               {formatVnd(result.excessOneTimeAllowanceVnd)}
             </span>
             .
@@ -263,7 +263,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       pensionVal: !result.eligibleForPension ? (
         voidCell('Không áp dụng')
       ) : result.excessOneTimeAllowanceVnd > 0 ? (
-        <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+        <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
           {formatVnd(result.excessOneTimeAllowanceVnd)}
         </span>
       ) : (
@@ -284,7 +284,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
             Không thể hòa vốn
           </span>{' '}
           (khi tính lãi kép{' '}
-          <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
             {formatNumberVi(params.referenceYieldRate, 1)}%/năm
           </span>
           )
@@ -292,11 +292,11 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ) : (
         <span className="text-slate-600">
           Hòa vốn tại{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatNumberVi(result.breakEvenAgeWithYield ?? 0, 1)} tuổi
           </span>{' '}
           (sau{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatNumberVi(result.breakEvenYearsFromRetireWithYield ?? 0, 1)} năm
           </span>{' '}
           nhận hưu)
@@ -307,7 +307,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       ) : result.breakEvenAgeNominal !== null ? (
         <span className="text-slate-600">
           Nếu không tính lãi đầu tư (0%/năm): Lương hưu hòa vốn ở{' '}
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatNumberVi(result.breakEvenAgeNominal, 1)} tuổi
           </span>
         </span>
@@ -321,19 +321,19 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         ? `Tổng số tiền tích lũy đến ${formatNumberVi(params.lifeExpectancy, 1)} tuổi`
         : 'Tổng số tiền thực nhận (không phát sinh lương hưu)',
       pensionVal: result.eligibleForPension ? (
-        <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+        <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
           {formatVnd(result.totalPensionAtLifeExpectancy)}
         </span>
       ) : (
         voidCell('Không áp dụng')
       ),
       lumpSumVal: result.eligibleForPension ? (
-        <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+        <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
           {formatVnd(result.totalLumpSumWithYieldAtLifeExpectancy)}
         </span>
       ) : (
         <>
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-amber-700 tabular-nums">
             {formatVnd(result.lumpSumVnd)}
           </span>{' '}
           <span className="text-slate-600">(tiền rút một lần gốc)</span>
@@ -348,11 +348,11 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       pensionVal: result.eligibleForPension ? (
         <span className="text-slate-600">
           Thẻ Bảo hiểm y tế miễn phí{' '}
-          <span className="font-mono text-sm font-bold text-teal-800">
+          <span className="font-sans text-sm font-bold text-teal-800">
             95% viện phí
           </span>{' '}
           (ước tính ~
-          <span className="font-mono text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
+          <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatVnd(result.totalBhytValueAtLifeExpectancy)}
           </span>
           ) kèm trợ cấp mai táng và tử tuất
@@ -385,7 +385,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </div>
         <div className="text-xs text-slate-600 whitespace-nowrap">
           Lương gốc trung bình:{' '}
-          <span className="font-mono text-sm font-bold text-slate-900 tabular-nums">
+          <span className="font-sans text-sm font-bold text-slate-900 tabular-nums">
             {formatVnd(result.averageRawSalaryVnd)}
           </span>
         </div>

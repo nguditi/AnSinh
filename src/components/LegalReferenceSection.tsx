@@ -202,7 +202,7 @@ export const LegalReferenceSection: React.FC<LegalReferenceSectionProps> = ({
                 <div className="text-[11px] font-medium text-slate-500">
                   Tổng mức tăng lũy kế (2015–2026)
                 </div>
-                <div className="font-mono text-lg font-bold text-teal-800 tabular-nums">
+                <div className="font-display text-lg font-bold text-teal-800 tabular-nums">
                   {PENSION_ADJUSTMENT_SUMMARY.cumulativePercentLabel}{' '}
                   <span className="text-xs font-semibold text-slate-600">
                     (gấp ~{PENSION_ADJUSTMENT_SUMMARY.cumulativeMultiplier2015To2026.toFixed(2).replace('.', ',')} lần)
@@ -217,7 +217,7 @@ export const LegalReferenceSection: React.FC<LegalReferenceSectionProps> = ({
                 <div className="text-[11px] font-medium text-slate-500">
                   Bình quân danh nghĩa hằng năm
                 </div>
-                <div className="font-mono text-lg font-bold text-teal-800 tabular-nums">
+                <div className="font-display text-lg font-bold text-teal-800 tabular-nums">
                   ~{PENSION_ADJUSTMENT_SUMMARY.cagr2015To2026Percent.toFixed(1).replace('.', ',')}%/năm
                 </div>
                 <div className="text-[11px] text-slate-500 leading-snug">
@@ -229,7 +229,7 @@ export const LegalReferenceSection: React.FC<LegalReferenceSectionProps> = ({
                 <div className="text-[11px] font-medium text-slate-500">
                   Chính sách nâng đáy người hưởng thấp
                 </div>
-                <div className="font-mono text-lg font-bold text-amber-700 tabular-nums">
+                <div className="font-display text-lg font-bold text-amber-700 tabular-nums">
                   {PENSION_ADJUSTMENT_SUMMARY.floorProgressionLabel}
                 </div>
                 <div className="text-[11px] text-slate-500 leading-snug">

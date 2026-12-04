@@ -398,14 +398,14 @@ export const InputPanel: React.FC<InputPanelProps> = ({
           subLabel={
             <>
               Tuổi nghỉ hưu chuẩn:{' '}
-              <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+              <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                 {result.standardRetireAgeYears} tuổi
                 {result.standardRetireAgeMonths > 0
                   ? ` ${result.standardRetireAgeMonths} tháng`
                   : ''}
               </span>{' '}
               (năm{' '}
-              <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+              <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                 {result.standardRetireCalendarYear}
               </span>
               )
@@ -465,7 +465,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               params.workCondition === 'reduced_capacity' ? (
                 <>
                   Bị trừ{' '}
-                  <span className="font-mono text-sm font-bold text-amber-700 tabular-nums">
+                  <span className="font-sans text-sm font-bold text-amber-700 tabular-nums">
                     {result.earlyPenaltyPercent}%
                   </span>{' '}
                   tỷ lệ hưởng lương hưu
@@ -549,9 +549,9 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               min={3}
               max={46.8}
               step={0.5}
-              displayValue={`${formatNumberVi(params.monthlySalaryMillion, 1)} triệu/tháng`}
-              minLabel="3,0 triệu"
-              maxLabel="46,8 triệu (mức trần)"
+              displayValue={`${formatNumberVi(params.monthlySalaryMillion, 1)} triệu ₫/tháng`}
+              minLabel="3,0 triệu ₫"
+              maxLabel="46,8 triệu ₫ (mức trần)"
               tooltip={{
                 meaning:
                   'Mức tiền lương tháng làm căn cứ trích đóng Bảo hiểm xã hội trên bảng lương (thường bằng lương cơ bản cộng phụ cấp đóng bảo hiểm).',
@@ -574,7 +574,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 params.totalYears >= 15 ? (
                   <>
                     Đạt ngưỡng tối thiểu 15 năm (tỷ lệ hưởng{' '}
-                    <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                    <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                       {formatNumberVi(result.pensionRatePercent, 1)}%
                     </span>
                     )
@@ -613,11 +613,11 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               subLabel={
                 <>
                   Trước 2014:{' '}
-                  <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
+                  <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
                     {formatNumberVi(result.yearsBefore2014, 1)} năm
                   </span>{' '}
                   · Từ 2014:{' '}
-                  <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
+                  <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
                     {formatNumberVi(result.yearsFrom2014, 1)} năm
                   </span>
                 </>
@@ -666,7 +666,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                     <span className="text-xs font-semibold text-slate-700">
                       Thời điểm ngừng đóng dự kiến
                     </span>
-                    <div className="font-mono text-base sm:text-lg font-bold text-teal-900 tabular-nums">
+                    <div className="font-display text-base sm:text-lg font-bold text-teal-900 tabular-nums">
                       Năm {result.stopContributingYear}{' '}
                       <span className="text-teal-700">
                         ({result.stopContributingAge} tuổi)
@@ -691,7 +691,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                           />
                         )}
                       </div>
-                      <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-sans tabular-nums text-slate-600">
                         <span>Bắt đầu: {result.contributionStartAge}t</span>
                         {result.stoppedEarlyBeforeRetirement ? (
                           <span className="font-bold text-amber-700">
@@ -722,7 +722,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                           title={`Đã đóng ${formatNumberVi(result.roundedYears, 1)} / 15 năm tối thiểu`}
                         />
                       </div>
-                      <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-sans tabular-nums text-slate-600">
                         <span>Bắt đầu: {result.contributionStartAge}t</span>
                         <span className="font-bold text-amber-700">
                           Mới đạt {formatNumberVi(result.roundedYears, 1)} / 15 năm
@@ -740,12 +740,12 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                         <div className="text-[11px] font-medium text-slate-600">
                           Nếu rút 1 lần (sau 12 tháng)
                         </div>
-                        <div className="font-mono text-base font-bold text-amber-700 tabular-nums">
+                        <div className="font-display text-base font-bold text-amber-700 tabular-nums">
                           Tuổi {result.lumpSumPayoutAge}
                         </div>
                         <div className="text-[11px] text-slate-600 leading-snug">
                           Thực nhận{' '}
-                          <span className="font-mono text-xs font-bold text-amber-700 tabular-nums">
+                          <span className="font-sans text-xs font-bold text-amber-700 tabular-nums">
                             {formatVnd(result.lumpSumVnd)}
                           </span>
                         </div>
@@ -754,12 +754,12 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                         <div className="text-[11px] font-medium text-slate-600">
                           Phương án lương hưu
                         </div>
-                        <div className="font-mono text-base font-bold text-slate-400 tabular-nums">
+                        <div className="font-display text-base font-bold text-slate-400 tabular-nums">
                           Chưa đủ điều kiện
                         </div>
                         <div className="text-[11px] text-slate-500 leading-snug">
                           Cần đóng thêm{' '}
-                          <span className="font-mono text-xs font-bold text-slate-700 tabular-nums">
+                          <span className="font-sans text-xs font-bold text-slate-700 tabular-nums">
                             {formatNumberVi(Math.max(0, 15 - result.roundedYears), 1)} năm
                           </span>{' '}
                           nữa để hưởng
@@ -772,12 +772,12 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                         <div className="text-[11px] font-medium text-slate-600">
                           Nếu rút 1 lần (sau 12 tháng)
                         </div>
-                        <div className="font-mono text-base font-bold text-amber-700 tabular-nums">
+                        <div className="font-display text-base font-bold text-amber-700 tabular-nums">
                           Tuổi {result.lumpSumPayoutAge}
                         </div>
                         <div className="text-[11px] text-slate-500 leading-snug">
                           Nhận sớm{' '}
-                          <span className="font-mono text-xs font-bold text-amber-700 tabular-nums">
+                          <span className="font-sans text-xs font-bold text-amber-700 tabular-nums">
                             {result.waitingYearsBeforeRetirement} năm
                           </span>{' '}
                           trước tuổi hưu
@@ -787,12 +787,12 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                         <div className="text-[11px] font-medium text-slate-600">
                           Nếu giữ sổ nhận lương hưu
                         </div>
-                        <div className="font-mono text-base font-bold text-teal-800 tabular-nums">
+                        <div className="font-display text-base font-bold text-teal-800 tabular-nums">
                           Tuổi {retireAgeRounded}
                         </div>
                         <div className="text-[11px] text-slate-500 leading-snug">
                           Bảo lưu chờ{' '}
-                          <span className="font-mono text-xs font-bold text-teal-800 tabular-nums">
+                          <span className="font-sans text-xs font-bold text-teal-800 tabular-nums">
                             {result.waitingYearsBeforeRetirement} năm
                           </span>{' '}
                           để hưởng
@@ -802,7 +802,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                   ) : (
                     <p className="pt-2 border-t border-teal-200/70 text-xs text-slate-600 leading-relaxed">
                       Đóng bảo hiểm đến đúng hoặc vượt quá tuổi nghỉ hưu (
-                      <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                      <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                         {retireAgeRounded} tuổi
                       </span>
                       ), bắt đầu nhận lương hưu ngay khi nghỉ việc.
@@ -922,7 +922,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 subLabel={
                   <>
                     Được hưởng{' '}
-                    <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                    <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                       2,0 tháng
                     </span>{' '}
                     lương bình quân / mỗi năm
@@ -944,11 +944,11 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             <div className="flex items-center justify-between">
               <span className="text-xs text-slate-600">
                 Tổng cộng:{' '}
-                <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                   {result.totalMonths} tháng
                 </span>{' '}
                 (làm tròn{' '}
-                <span className="font-mono text-sm font-bold text-teal-800 tabular-nums">
+                <span className="font-sans text-sm font-bold text-teal-800 tabular-nums">
                   {formatNumberVi(result.roundedYears, 1)} năm
                 </span>
                 )

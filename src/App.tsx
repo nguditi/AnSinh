@@ -256,12 +256,12 @@ export function App() {
                   : 'Lương hưu'}
               </div>
               <div
-                className={`font-mono text-sm font-bold tabular-nums truncate ${
+                className={`font-display text-sm font-bold tabular-nums truncate ${
                   result.eligibleForPension ? 'text-teal-800' : 'text-slate-400'
                 }`}
               >
                 {result.eligibleForPension
-                  ? `${formatMillionVnd(result.monthlyPensionVnd, 1)}/th`
+                  ? `${formatMillionVnd(result.monthlyPensionVnd, 1)}/tháng`
                   : 'Chưa đủ 15 năm'}
               </div>
             </div>
@@ -270,7 +270,7 @@ export function App() {
               <div className="text-[10px] font-medium text-slate-500 truncate">
                 Rút 1 lần ({result.lumpSumPayoutAge}t)
               </div>
-              <div className="font-mono text-sm font-bold text-amber-700 tabular-nums truncate">
+              <div className="font-display text-sm font-bold text-amber-700 tabular-nums truncate">
                 {formatMillionVnd(result.lumpSumVnd, 0)}
               </div>
             </div>

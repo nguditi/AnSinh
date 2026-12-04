@@ -781,7 +781,7 @@ export function formatMillionVnd(amount: number, decimals = 1): string {
   return `${m.toLocaleString('vi-VN', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  })} triệu`;
+  })} triệu ₫`;
 }
 
 export function formatNumberVi(val: number, maxDecimals = 1): string {
