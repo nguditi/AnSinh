@@ -299,24 +299,31 @@ export function runSimulation(params: SimulationParams): SimulationResult {
     contributionStartYear = params.startYear;
     stopContributingYear = endYearFloat;
 
+    const anchorYear = Math.max(
+      params.startYear,
+      Math.min(endYear, currentCalendarYear)
+    );
+
     for (let i = 0; i < fullYears + (remMonths > 0 ? 1 : 0); i++) {
       const y = params.startYear + i;
       const m = i < fullYears ? 12 : remMonths;
-      const anchorYear = Math.max(
-        params.startYear,
-        Math.min(endYear, currentCalendarYear)
-      );
-      const yearsDiffFromAnchor = y - anchorYear;
-      const nominalSalary = Math.max(
-        1_800_000,
-        baseSalaryVnd * Math.pow(1 + params.salaryGrowthRate / 100, yearsDiffFromAnchor)
-      );
       const k = getSlippageCoefficient(y);
+      // Quy đổi toàn bộ quá trình về mặt bằng giá hiện hành năm 2026:
+      // - Giai đoạn quá khứ (y < anchorYear): lương thực tế thấp hơn hiện tại theo tốc độ tăng lương thực tế,
+      //   lương danh nghĩa quá khứ = lương thực tế / hệ số trượt giá k(y).
+      // - Giai đoạn hiện tại và tương lai (y >= anchorYear): giữ ở mặt bằng giá 2026 (baseSalaryVnd)
+      //   vì hệ số trượt giá tương lai chưa phát sinh (k = 1,00), tránh làm lương hưu phình cao hơn lương hiện tại.
+      const realSalaryAtYear =
+        y < anchorYear
+          ? baseSalaryVnd /
+            Math.pow(1 + params.salaryGrowthRate / 100, anchorYear - y)
+          : baseSalaryVnd;
+      const nominalSalary = realSalaryAtYear / k;
       records.push({
         year: y,
         months: m,
         rawSalary: nominalSalary,
-        adjustedSalary: nominalSalary * k,
+        adjustedSalary: realSalaryAtYear,
         sector: params.sector,
       });
       if (y < 2014) monthsBefore2014 += m;

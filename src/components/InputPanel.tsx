@@ -881,7 +881,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
 
             <SliderControl
               id="salary-growth-slider"
-              label="Tăng lương đóng bảo hiểm hằng năm"
+              label="Tăng lương thực tế qua các năm"
               value={params.salaryGrowthRate}
               min={0}
               max={10}
@@ -891,9 +891,9 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               maxLabel="10%"
               tooltip={{
                 meaning:
-                  'Tốc độ tăng lương đóng bảo hiểm bình quân mỗi năm trong suốt quá trình làm việc của bạn.',
+                  'Tốc độ tăng lương thực tế bình quân mỗi năm trong giai đoạn đã đi làm trước năm hiện tại (quy đổi về mặt bằng giá năm 2026).',
                 whyItExists:
-                  'Mức lương những năm đầu đi làm thường thấp hơn hiện tại; thanh trượt này giúp ước lượng lại lịch sử lương quá khứ (kết hợp nhân hệ số trượt giá Công văn 340/BHXH-CSXH) sát với thực tế hơn.',
+                  'Mức lương những năm đầu đi làm thường thấp hơn hiện tại; các năm tương lai được giữ theo mặt bằng giá hiện hành năm 2026 để đối chiếu công bằng với mức lương hiện tại và tránh lương hưu bị phình cao bất hợp lý do lạm phát tương lai.',
               }}
               onChange={(val) => updateField('salaryGrowthRate', val)}
             />
