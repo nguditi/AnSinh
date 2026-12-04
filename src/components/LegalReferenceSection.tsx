@@ -3,40 +3,57 @@ import { ExternalLink, Scale, BookOpen } from 'lucide-react';
 import {
   LEGAL_CITATIONS,
   OFFICIAL_PORTALS,
+  PENSION_ADJUSTMENT_HISTORY,
+  PENSION_ADJUSTMENT_SUMMARY,
   RETIREMENT_ROADMAP_ROWS,
   SLIPPAGE_TABLE_ROWS,
 } from '../data/bhxhLegalData';
 
-type ReferenceTab = 'citations' | 'slippage' | 'roadmap';
+export type ReferenceTab = 'citations' | 'slippage' | 'pensionHistory' | 'roadmap';
 
-export const LegalReferenceSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ReferenceTab>('citations');
+interface LegalReferenceSectionProps {
+  activeTab?: ReferenceTab;
+  onTabChange?: (tab: ReferenceTab) => void;
+}
+
+export const LegalReferenceSection: React.FC<LegalReferenceSectionProps> = ({
+  activeTab: controlledTab,
+  onTabChange,
+}) => {
+  const [internalTab, setInternalTab] = useState<ReferenceTab>('citations');
+  const activeTab = controlledTab ?? internalTab;
+
+  const handleSelectTab = (tab: ReferenceTab) => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
 
   return (
-    <section id="legal-reference" className="space-y-6">
+    <section id="legal-reference" className="space-y-6 scroll-mt-20">
       <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-900">
               Căn cứ pháp lý & Bảng tra cứu chính thức
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Tổng hợp văn bản quy phạm pháp luật có hiệu lực từ 01/07/2025 và bảng hệ số trượt giá năm 2026
+              Tổng hợp văn bản pháp luật, bảng hệ số trượt giá năm 2026 và lịch sử điều chỉnh tăng lương hưu 2015–2026
             </p>
           </div>
 
-          <div className="inline-flex p-1 bg-slate-100 rounded-lg self-start md:self-auto">
+          <div className="inline-flex flex-wrap p-1 bg-slate-100 rounded-lg self-start lg:self-auto gap-0.5">
             {(
               [
                 { key: 'citations', label: 'Văn bản pháp lý' },
                 { key: 'slippage', label: 'Hệ số trượt giá 2026' },
+                { key: 'pensionHistory', label: 'Lịch sử tăng lương hưu' },
                 { key: 'roadmap', label: 'Lộ trình tuổi nghỉ hưu' },
               ] as { key: ReferenceTab; label: string }[]
             ).map((tab) => (
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
+                onClick={() => handleSelectTab(tab.key)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tab.key
                     ? 'bg-white text-slate-900 shadow-xs'
@@ -137,11 +154,22 @@ export const LegalReferenceSection: React.FC = () => {
 
         {/* Tab 2: Slippage Coefficient Table (Công văn 340/BHXH-CSXH) */}
         {activeTab === 'slippage' && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-xs text-slate-600 leading-relaxed">
               Bảng hệ số điều chỉnh tiền lương và thu nhập tháng đã đóng bảo hiểm áp dụng từ 01/01/2026 đến 31/12/2026 theo{' '}
               <strong>Công văn 340/BHXH-CSXH ngày 03/02/2026</strong>. Công thức quy đổi: Tiền lương đã điều chỉnh = Tiền lương đóng gốc × Hệ số trượt giá của năm tương ứng.
             </p>
+            <div className="p-3.5 bg-teal-50/45 border border-teal-200/80 rounded-lg text-xs text-slate-700 leading-relaxed space-y-1">
+              <div className="font-semibold text-teal-900">
+                Phân biệt rõ: Hệ số trượt giá không phải là "Điều chỉnh tăng lương hưu hằng năm"
+              </div>
+              <p>
+                <strong>1. Hệ số trượt giá (bảng dưới):</strong> Chỉ dùng <strong>một lần tại thời điểm chốt hồ sơ</strong> (nghỉ hưu hoặc rút một lần) để quy đổi tiền lương đã đóng trong quá khứ về mặt bằng giá năm 2026, tính ra mức lương bình quân đóng bảo hiểm.
+              </p>
+              <p>
+                <strong>2. Điều chỉnh tăng lương hưu hằng năm (Điều 67 Luật Bảo hiểm xã hội 2024):</strong> Áp dụng <strong>sau khi bạn đã nghỉ hưu</strong>; Chính phủ định kỳ tăng trực tiếp mức lương hưu đang nhận hằng tháng dựa trên chỉ số giá tiêu dùng và tăng trưởng kinh tế.
+              </p>
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
               {SLIPPAGE_TABLE_ROWS.map((row) => (
                 <div
@@ -160,7 +188,105 @@ export const LegalReferenceSection: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 3: Retirement Roadmap Table */}
+        {/* Tab 3: Annual Pension Adjustment History (2015–2026) */}
+        {activeTab === 'pensionHistory' && (
+          <div className="space-y-4">
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Tổng hợp các đợt Chính phủ điều chỉnh tăng lương hưu và trợ cấp bảo hiểm xã hội từ năm 2015 đến năm 2026. Theo{' '}
+              <strong>Điều 67 Luật Bảo hiểm xã hội năm 2024</strong>, mức điều chỉnh hằng năm không cố định mà căn cứ vào chỉ số giá tiêu dùng (CPI), tăng trưởng kinh tế và khả năng cân đối của quỹ.
+            </p>
+
+            {/* Key Historical Takeaways */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 border border-slate-200 rounded-lg bg-slate-50/70 space-y-1">
+                <div className="text-[11px] font-medium text-slate-500">
+                  Tổng mức tăng lũy kế (2015–2026)
+                </div>
+                <div className="font-mono text-lg font-bold text-teal-800 tabular-nums">
+                  {PENSION_ADJUSTMENT_SUMMARY.cumulativePercentLabel}{' '}
+                  <span className="text-xs font-semibold text-slate-600">
+                    (gấp ~{PENSION_ADJUSTMENT_SUMMARY.cumulativeMultiplier2015To2026.toFixed(2).replace('.', ',')} lần)
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-500 leading-snug">
+                  Áp dụng cho người hưởng liên tục từ trước 01/01/2015 qua 8 đợt tăng chung.
+                </div>
+              </div>
+
+              <div className="p-3.5 border border-slate-200 rounded-lg bg-slate-50/70 space-y-1">
+                <div className="text-[11px] font-medium text-slate-500">
+                  Bình quân danh nghĩa hằng năm
+                </div>
+                <div className="font-mono text-lg font-bold text-teal-800 tabular-nums">
+                  ~{PENSION_ADJUSTMENT_SUMMARY.cagr2015To2026Percent.toFixed(1).replace('.', ',')}%/năm
+                </div>
+                <div className="text-[11px] text-slate-500 leading-snug">
+                  Tính cả 3 năm tạm dừng (2020, 2021, 2025); riêng 10 năm 2017–2026 đạt ~{PENSION_ADJUSTMENT_SUMMARY.cagrLast10YearsPercent.toFixed(1).replace('.', ',')}%/năm.
+                </div>
+              </div>
+
+              <div className="p-3.5 border border-slate-200 rounded-lg bg-slate-50/70 space-y-1">
+                <div className="text-[11px] font-medium text-slate-500">
+                  Chính sách nâng đáy người hưởng thấp
+                </div>
+                <div className="font-mono text-lg font-bold text-amber-700 tabular-nums">
+                  {PENSION_ADJUSTMENT_SUMMARY.floorProgressionLabel}
+                </div>
+                <div className="text-[11px] text-slate-500 leading-snug">
+                  Bù thêm mức sàn cho người nghỉ hưu trước 1995 (từ NĐ 55/2016 đến NĐ 162/2026).
+                </div>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto border border-slate-200 rounded-lg">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                    <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Thời điểm</th>
+                    <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Văn bản áp dụng</th>
+                    <th className="py-2.5 px-3 sm:px-4 text-right whitespace-nowrap">Mức tăng chung</th>
+                    <th className="py-2.5 px-3 sm:px-4 whitespace-nowrap">Hỗ trợ mức thấp</th>
+                    <th className="py-2.5 px-3 sm:px-4">Ghi chú đối tượng & bối cảnh</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {PENSION_ADJUSTMENT_HISTORY.map((row) => (
+                    <tr
+                      key={row.period}
+                      className={row.isIncrease ? 'hover:bg-slate-50' : 'bg-slate-50/60 text-slate-500'}
+                    >
+                      <td className="py-2.5 px-3 sm:px-4 font-mono font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                        {row.period}
+                      </td>
+                      <td className="py-2.5 px-3 sm:px-4 font-mono text-slate-700 whitespace-nowrap">
+                        {row.decree}
+                      </td>
+                      <td
+                        className={`py-2.5 px-3 sm:px-4 font-mono text-right font-bold tabular-nums whitespace-nowrap ${
+                          row.isIncrease ? 'text-teal-800' : 'text-slate-400'
+                        }`}
+                      >
+                        {row.rateLabel}
+                      </td>
+                      <td className="py-2.5 px-3 sm:px-4 text-slate-700 whitespace-nowrap">
+                        {row.floorPolicy}
+                      </td>
+                      <td className="py-2.5 px-3 sm:px-4 text-slate-600 leading-relaxed min-w-[260px]">
+                        {row.note}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              <strong>Ghi chú khi chọn mức giả định trên thanh trượt:</strong> Tốc độ tăng danh nghĩa lịch sử đạt khoảng <strong>5,9%–6,3%/năm</strong> (đã bao gồm phần bù lạm phát CPI khoảng 3%/năm). Mức mặc định <strong>3,0%/năm</strong> trong mô phỏng thể hiện kịch bản thận trọng hoặc mức tăng thực tế sau khi trừ trượt giá, bạn có thể bấm chọn mốc <strong>6,0%</strong> để đối chiếu theo tốc độ danh nghĩa giai đoạn 2015–2026.
+            </p>
+          </div>
+        )}
+
+        {/* Tab 4: Retirement Roadmap Table */}
         {activeTab === 'roadmap' && (
           <div className="space-y-3">
             <p className="text-xs text-slate-600 leading-relaxed">

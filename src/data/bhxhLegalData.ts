@@ -160,7 +160,128 @@ export const LEGAL_CITATIONS: LegalDocumentCitation[] = [
     sourceName: 'Cổng Dịch vụ công Bảo hiểm xã hội Việt Nam',
     url: 'https://dichvucong.baohiemxahoi.gov.vn',
   },
+  {
+    code: 'Nghị định 162/2026/NĐ-CP & Điều 67 Luật 41/2024',
+    title: 'Điều chỉnh tăng lương hưu, trợ cấp bảo hiểm xã hội hằng năm',
+    effective: 'Áp dụng từ 01/07/2026',
+    summary:
+      'Tăng thêm 8% trên mức lương hưu tháng 6/2026 cho người đang hưởng trước 01/07/2026 và nâng mức sàn hỗ trợ người nghỉ hưu trước năm 1995 lên 3.800.000 đ/tháng; cụ thể hóa nguyên tắc điều chỉnh dựa trên chỉ số giá tiêu dùng và tăng trưởng kinh tế.',
+    sourceName: 'Cổng Thông tin điện tử Chính phủ',
+    url: 'https://chinhphu.vn',
+  },
 ];
+
+export interface PensionAdjustmentHistoryRow {
+  period: string;
+  decree: string;
+  rateLabel: string;
+  isIncrease: boolean;
+  floorPolicy: string;
+  note: string;
+}
+
+/**
+ * Lịch sử các lần Chính phủ điều chỉnh tăng lương hưu, trợ cấp bảo hiểm xã hội (2015–2026).
+ * Áp dụng cho người ĐÃ nghỉ hưu (khác với hệ số trượt giá dùng lúc chốt hồ sơ).
+ */
+export const PENSION_ADJUSTMENT_HISTORY: PensionAdjustmentHistoryRow[] = [
+  {
+    period: '01/01/2015',
+    decree: 'NĐ 09/2015/NĐ-CP',
+    rateLabel: '+8,00%',
+    isIncrease: true,
+    floorPolicy: '—',
+    note: 'Tăng 8% cho người đang hưởng lương hưu, trợ cấp trước ngày 01/01/2015.',
+  },
+  {
+    period: '01/05/2016',
+    decree: 'NĐ 55/2016/NĐ-CP',
+    rateLabel: '+8,00% (bù)',
+    isIncrease: true,
+    floorPolicy: 'Nâng sàn lên 2,0 triệu đ/tháng',
+    note: 'Tăng bù 8% cho người bắt đầu hưởng từ 01/01/2015 đến trước 01/05/2016; bù thêm cho nhóm hưởng dưới 2,0 triệu đ/tháng.',
+  },
+  {
+    period: '01/07/2017',
+    decree: 'NĐ 76/2017/NĐ-CP',
+    rateLabel: '+7,44%',
+    isIncrease: true,
+    floorPolicy: '—',
+    note: 'Tăng đồng loạt 7,44% trên mức lương hưu tháng 6/2017 cho tất cả đối tượng đang hưởng.',
+  },
+  {
+    period: '01/07/2018',
+    decree: 'NĐ 88/2018/NĐ-CP',
+    rateLabel: '+6,92%',
+    isIncrease: true,
+    floorPolicy: '—',
+    note: 'Tăng đồng loạt 6,92% trên mức tháng 6/2018 (riêng lao động nữ nghỉ hưu 2018–2021 được bù thêm theo NĐ 153/2018).',
+  },
+  {
+    period: '01/07/2019',
+    decree: 'NĐ 44/2019/NĐ-CP',
+    rateLabel: '+7,19%',
+    isIncrease: true,
+    floorPolicy: '—',
+    note: 'Tăng đồng loạt 7,19% trên mức lương hưu tháng 6/2019.',
+  },
+  {
+    period: '2020 – 2021',
+    decree: 'Tạm dừng điều chỉnh',
+    rateLabel: '0,00%',
+    isIncrease: false,
+    floorPolicy: '—',
+    note: 'Không có đợt tăng chung do tác động của đại dịch COVID-19 và ưu tiên nguồn lực phòng chống dịch.',
+  },
+  {
+    period: '01/01/2022',
+    decree: 'NĐ 108/2021/NĐ-CP',
+    rateLabel: '+7,40%',
+    isIncrease: true,
+    floorPolicy: 'Nâng sàn trước 1995 lên 2,5 triệu',
+    note: 'Tăng 7,4% trên mức tháng 12/2021; lần đầu áp dụng điều chỉnh bổ sung lần 2 cho người nghỉ hưu trước 1995 hưởng thấp.',
+  },
+  {
+    period: '01/07/2023',
+    decree: 'NĐ 42/2023/NĐ-CP',
+    rateLabel: '+12,5% / +20,8%',
+    isIncrease: true,
+    floorPolicy: 'Nâng sàn trước 1995 lên 3,0 triệu',
+    note: 'Tăng 12,5% với nhóm đã tăng năm 2022 và tăng 20,8% với nhóm nghỉ mới chưa hưởng đợt tăng 2022.',
+  },
+  {
+    period: '01/07/2024',
+    decree: 'NĐ 75/2024/NĐ-CP',
+    rateLabel: '+15,00%',
+    isIncrease: true,
+    floorPolicy: 'Nâng sàn trước 1995 lên 3,5 triệu',
+    note: 'Đợt tăng tỷ lệ chung cao nhất giai đoạn gần đây (+15% trên mức tháng 6/2024) để bù đắp trượt giá.',
+  },
+  {
+    period: '2025',
+    decree: 'Luật 41/2024/QH15',
+    rateLabel: '0,00%',
+    isIncrease: false,
+    floorPolicy: 'Giữ nguyên mức sau đợt 07/2024',
+    note: 'Chưa tăng thêm tỷ lệ chung sau mức tăng mạnh 15% giữa năm 2024; Luật Bảo hiểm xã hội 2024 có hiệu lực từ 01/07/2025.',
+  },
+  {
+    period: '01/07/2026',
+    decree: 'NĐ 162/2026/NĐ-CP',
+    rateLabel: '+8,00%',
+    isIncrease: true,
+    floorPolicy: 'Nâng sàn trước 1995 lên 3,8 triệu',
+    note: 'Tăng thêm 8% trên mức lương hưu tháng 6/2026 cho người đang hưởng trước 01/07/2026.',
+  },
+];
+
+export const PENSION_ADJUSTMENT_SUMMARY = {
+  cumulativeMultiplier2015To2026: 1.996, // 1.08 * 1.0744 * 1.0692 * 1.0719 * 1.074 * 1.125 * 1.15 * 1.08
+  cumulativePercentLabel: '+99,6%',
+  cagr2015To2026Percent: 5.9,
+  cagrLast10YearsPercent: 6.3, // 2017–2026 (10 năm gần nhất)
+  floorProgressionLabel: '2,0 → 3,8 triệu đ/tháng',
+};
 
 export const OFFICIAL_PORTALS = [
   {

@@ -21,6 +21,7 @@ interface InputPanelProps {
   result: SimulationResult;
   onChange: (updater: (prev: SimulationParams) => SimulationParams) => void;
   onReset: () => void;
+  onViewPensionHistory?: () => void;
 }
 
 type PanelGroupFilter = 'all' | 'profile' | 'salary' | 'assumptions';
@@ -30,6 +31,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
   result,
   onChange,
   onReset,
+  onViewPensionHistory,
 }) => {
   const [activeGroup, setActiveGroup] = useState<PanelGroupFilter>('all');
 
@@ -1113,24 +1115,65 @@ export const InputPanel: React.FC<InputPanelProps> = ({
           </div>
         </div>
 
-        <SliderControl
-          id="pension-indexation-slider"
-          label="Điều chỉnh tăng lương hưu hằng năm"
-          value={params.pensionIndexationRate}
-          min={0}
-          max={6}
-          step={0.5}
-          displayValue={`${formatNumberVi(params.pensionIndexationRate, 1)}%/năm`}
-          minLabel="0%"
-          maxLabel="6%"
-          tooltip={{
-            meaning:
-              'Tỷ lệ điều chỉnh tăng mức lương hưu định kỳ hằng năm theo chỉ số giá tiêu dùng và tăng trưởng kinh tế.',
-            whyItExists:
-              'Trên thực tế, Nhà nước thường xuyên điều chỉnh tăng lương hưu (nhiều năm tăng 7%–15%) để bù trượt giá cho người nghỉ hưu, giúp sức mua của lương hưu không bị cố định như tiền mặt.',
-          }}
-          onChange={(val) => updateField('pensionIndexationRate', val)}
-        />
+        <div className="space-y-2">
+          <SliderControl
+            id="pension-indexation-slider"
+            label="Điều chỉnh tăng lương hưu hằng năm"
+            value={params.pensionIndexationRate}
+            min={0}
+            max={8}
+            step={0.5}
+            displayValue={`${formatNumberVi(params.pensionIndexationRate, 1)}%/năm`}
+            minLabel="0%"
+            maxLabel="8% (cao)"
+            subLabel={
+              <span className="text-slate-600">
+                Áp dụng{' '}
+                <span className="font-semibold text-teal-800">sau khi nghỉ hưu</span>{' '}
+                (khác hệ số trượt giá)
+              </span>
+            }
+            tooltip={{
+              meaning:
+                'Không phải hệ số trượt giá tiền lương đóng bảo hiểm. Đây là tỷ lệ Nhà nước tăng trực tiếp số tiền lương hưu hằng tháng cho người ĐÃ nghỉ hưu (Điều 67 Luật Bảo hiểm xã hội năm 2024).',
+              whyItExists:
+                'Cần phân biệt rõ 2 bước: (1) Hệ số trượt giá (Công văn 340) chỉ dùng 1 lần lúc chốt hồ sơ để quy đổi lương quá khứ thành mức hưu ban đầu; (2) Sau khi đã nghỉ hưu, định kỳ Nhà nước tiếp tục điều chỉnh tăng lương hưu (bình quân giai đoạn 2015–2026 khoảng ~5,9%/năm danh nghĩa).',
+            }}
+            onChange={(val) => updateField('pensionIndexationRate', val)}
+          />
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-slate-500 mr-0.5">Tham chiếu:</span>
+              {[
+                { label: '0% (giữ nguyên)', val: 0 },
+                { label: '3,0% (thận trọng)', val: 3 },
+                { label: '6,0% (lịch sử 2015–2026)', val: 6 },
+              ].map((b) => (
+                <button
+                  key={b.val}
+                  type="button"
+                  onClick={() => updateField('pensionIndexationRate', b.val)}
+                  className={`px-2 py-0.5 rounded border transition-colors tabular-nums cursor-pointer ${
+                    Math.abs(params.pensionIndexationRate - b.val) < 0.05
+                      ? 'bg-teal-50 text-teal-800 border-teal-300 font-semibold'
+                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {b.label}
+                </button>
+              ))}
+            </div>
+            {onViewPensionHistory && (
+              <button
+                type="button"
+                onClick={onViewPensionHistory}
+                className="font-medium text-teal-700 hover:text-teal-900 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Xem lịch sử 2015–2026 ↓
+              </button>
+            )}
+          </div>
+        </div>
 
         <SliderControl
           id="reference-yield-slider"

@@ -102,8 +102,8 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
           · Hệ số trượt giá trung bình{' '}
           <span className="font-mono text-[13px] font-bold text-slate-900 tabular-nums">
             ×{result.effectiveSlippageMultiplier.toFixed(2)}
-          </span>
-          .
+          </span>{' '}
+          (quy đổi lương quá khứ lúc chốt hồ sơ).
         </>
       ),
     },
@@ -340,7 +340,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </>
       ),
       note: result.eligibleForPension
-        ? `Tính dựa trên giả định điều chỉnh lương hưu tăng ${formatNumberVi(params.pensionIndexationRate, 1)}%/năm và lãi suất đầu tư tiền rút một lần ${formatNumberVi(params.referenceYieldRate, 1)}%/năm.`
+        ? `Tính dựa trên giả định điều chỉnh tăng lương hưu sau khi nghỉ hưu ${formatNumberVi(params.pensionIndexationRate, 1)}%/năm (Điều 67 Luật 2024, khác với hệ số trượt giá lúc xét hồ sơ) và lãi suất đầu tư tiền rút một lần ${formatNumberVi(params.referenceYieldRate, 1)}%/năm.`
         : 'Hiển thị đúng số tiền rút một lần gốc thực nhận. Chỉ khi đủ 15 năm để có phương án lương hưu, hệ thống mới giả định gửi lãi đến cuối đời để đối chiếu.',
     },
     {

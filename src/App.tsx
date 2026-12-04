@@ -12,7 +12,7 @@ import { InputPanel } from './components/InputPanel';
 import { KpiSummaryStrip } from './components/KpiSummaryStrip';
 import { ComparisonCharts } from './components/ComparisonCharts';
 import { ResultsComparisonTable } from './components/ResultsComparisonTable';
-import { LegalReferenceSection } from './components/LegalReferenceSection';
+import { LegalReferenceSection, ReferenceTab } from './components/LegalReferenceSection';
 
 const DEFAULT_PARAMS: SimulationParams = {
   inputMode: 'quick',
@@ -61,11 +61,17 @@ const DEFAULT_PARAMS: SimulationParams = {
 
 export function App() {
   const [params, setParams] = useState<SimulationParams>(DEFAULT_PARAMS);
+  const [legalTab, setLegalTab] = useState<ReferenceTab>('citations');
 
   const result = useMemo(() => runSimulation(params), [params]);
 
   const handleReset = () => {
     setParams(DEFAULT_PARAMS);
+  };
+
+  const handleViewPensionHistory = () => {
+    setLegalTab('pensionHistory');
+    document.getElementById('legal-reference')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleExportCsv = () => {
@@ -187,6 +193,7 @@ export function App() {
               result={result}
               onChange={setParams}
               onReset={handleReset}
+              onViewPensionHistory={handleViewPensionHistory}
             />
           </div>
 
@@ -200,7 +207,7 @@ export function App() {
         <ResultsComparisonTable params={params} result={result} />
 
         {/* Legal References, Lookup Tables & Disclaimer */}
-        <LegalReferenceSection />
+        <LegalReferenceSection activeTab={legalTab} onTabChange={setLegalTab} />
       </main>
 
       {/* Clean Institutional Footer */}
