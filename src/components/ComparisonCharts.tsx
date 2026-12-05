@@ -788,7 +788,7 @@ export const ComparisonCharts: React.FC<ComparisonChartsProps> = ({
             Lương hưu hằng tháng (triệu đồng/tháng · trục phải)
           </span>
           <span className="inline-flex items-center gap-2 text-slate-500">
-            Mốc 15 năm: Ngưỡng tối thiểu hưởng lương hưu theo Luật Bảo hiểm xã hội năm 2024
+            Mốc 15 năm: Ngưỡng tối thiểu hưởng lương hưu (Điều 64 Luật Bảo hiểm xã hội 41/2024/QH15)
           </span>
         </div>
 

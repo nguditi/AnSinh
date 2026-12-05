@@ -16,6 +16,7 @@ import {
 import { SliderControl } from './SliderControl';
 import { InfoTooltip } from './InfoTooltip';
 import { TourStepId } from './GuidedTour';
+import { CONTRIBUTION_CEILING_MILLION } from '../data/bhxhLegalData';
 
 interface InputPanelProps {
   params: SimulationParams;
@@ -392,7 +393,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               <InfoTooltip
                 title="Giới tính người lao động"
                 meaning="Xác định lộ trình tuổi nghỉ hưu chuẩn và cách tính tỷ lệ hưởng lương hưu theo giới tính."
-                whyItExists="Luật quy định tuổi nghỉ hưu và số năm đóng để đạt mức tối đa 75% khác nhau giữa Nam (35 năm, tuổi trần 62) và Nữ (30 năm, tuổi trần 60)."
+                whyItExists="Theo Điều 169 Bộ luật Lao động 45/2019/QH14, Nghị định 135/2020/NĐ-CP và Điều 66 Luật BHXH số 41/2024/QH15: Nam nghỉ hưu tiến tới 62 tuổi (đóng 35 năm đạt trần 75%), Nữ tiến tới 60 tuổi (đóng 30 năm đạt trần 75%)."
               />
             </div>
             <div className="flex items-center gap-2">
@@ -475,7 +476,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             <InfoTooltip
               title="Điều kiện làm việc khi đóng bảo hiểm"
               meaning="Phân loại môi trường lao động hoặc tình trạng sức khỏe để xác định bạn có được nghỉ hưu sớm hơn tuổi chuẩn hay không."
-              whyItExists="Luật cho phép người làm nghề nặng nhọc/độc hại hoặc người bị suy giảm sức khỏe được nghỉ hưu sớm từ 5 đến 10 năm; riêng trường hợp suy giảm sức khỏe sẽ bị trừ 2% cho mỗi năm nghỉ sớm."
+              whyItExists="Theo Điều 64 và Khoản 3 Điều 66 Luật BHXH số 41/2024/QH15, người làm nghề nặng nhọc/độc hại từ đủ 15 năm được nghỉ sớm tối đa 5 năm không bị trừ tỷ lệ; người suy giảm khả năng lao động từ 61% được nghỉ sớm hơn nhưng bị trừ 2% cho mỗi năm nghỉ sớm."
             />
           </div>
           <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg">
@@ -611,16 +612,16 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                 label="Mức lương đóng bảo hiểm hiện tại"
                 value={params.monthlySalaryMillion}
                 min={3}
-                max={46.8}
+                max={CONTRIBUTION_CEILING_MILLION}
                 step={0.5}
                 displayValue={`${formatNumberVi(params.monthlySalaryMillion, 1)} triệu ₫/tháng`}
                 minLabel="3,0 triệu ₫"
-                maxLabel="46,8 triệu ₫ (mức trần)"
+                maxLabel="50,6 triệu ₫ (trần từ 01/07/2026)"
                 tooltip={{
                   meaning:
                     'Mức tiền lương tháng làm căn cứ trích đóng Bảo hiểm xã hội trên bảng lương (thường bằng lương cơ bản cộng phụ cấp đóng bảo hiểm).',
                   whyItExists:
-                    'Cả lương hưu hằng tháng lẫn tiền rút bảo hiểm một lần đều được tính trực tiếp từ mức bình quân tiền lương đã đóng qua các năm. Mức trần tối đa hiện nay bằng 20 lần mức tham chiếu (46,8 triệu đồng/tháng).',
+                    'Theo Khoản 1 Điều 31 Luật BHXH số 41/2024/QH15 và Nghị định 161/2026/NĐ-CP (áp dụng từ 01/07/2026), mức lương đóng tối đa bằng 20 lần mức tham chiếu = 20 × 2.530.000 đ = 50,6 triệu đồng/tháng (mức trần trước 01/07/2026 là 46,8 triệu đồng/tháng).',
                 }}
                 onChange={(val) => updateField('monthlySalaryMillion', val)}
               />
@@ -658,7 +659,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                   meaning:
                     'Tổng số năm bạn tham gia đóng Bảo hiểm xã hội cộng dồn (kể cả đóng ngắt quãng).',
                   whyItExists:
-                    'Luật Bảo hiểm xã hội năm 2024 giảm điều kiện tối thiểu để nhận lương hưu từ 20 năm xuống còn 15 năm. Đóng càng lâu thì tỷ lệ hưởng lương hưu (tối đa 75%) và số tiền rút một lần càng tăng.',
+                    'Theo Điều 64 và Điều 66 Luật BHXH số 41/2024/QH15, điều kiện tối thiểu hưởng lương hưu giảm từ 20 năm xuống 15 năm. Đóng càng lâu thì tỷ lệ hưởng lương hưu (tối đa 75%) và số tiền rút một lần càng tăng.',
                 }}
                 onChange={(val) => updateField('totalYears', val)}
               />
@@ -695,7 +696,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                   meaning:
                     'Năm đầu tiên bạn bắt đầu tham gia đóng bảo hiểm. Kết hợp với tổng số năm đóng để tính chính xác năm và độ tuổi bạn ngừng đóng.',
                   whyItExists:
-                    'Có 2 lý do quan trọng: (1) Luật tính mức rút 1 lần khác nhau giữa giai đoạn trước 2014 (1,5 tháng/năm) và từ 2014 trở đi (2,0 tháng/năm); (2) Nếu bạn ngừng đóng trước tuổi nghỉ hưu, biểu đồ sẽ mô phỏng giai đoạn chờ bảo lưu đến tuổi hưu.',
+                    'Có 2 căn cứ trực tiếp: (1) Khoản 2 Điều 70 Luật BHXH 41/2024/QH15 tính mức rút 1 lần khác nhau giữa trước 2014 (1,5 tháng/năm) và từ 2014 (2,0 tháng/năm); (2) Hệ số trượt giá Công văn 340/BHXH-CSXH thay đổi theo từng năm đóng.',
                 }}
                 onChange={(val) => {
                   onChange((prev) => ({
@@ -896,7 +897,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                     <InfoTooltip
                       title="Khu vực làm việc (Tư nhân hay Nhà nước)"
                       meaning="Chọn cách tính mức bình quân tiền lương đóng bảo hiểm dựa trên doanh nghiệp tư nhân hay cơ quan Nhà nước hưởng lương theo ngạch bậc."
-                      whyItExists="Người lao động khu vực Tư nhân luôn tính bình quân toàn bộ quá trình đóng. Người hưởng lương Nhà nước (tham gia trước năm 2025) được tính bình quân 5 đến 20 năm cuối trước khi nghỉ hưu."
+                      whyItExists="Theo Điều 72 Luật BHXH 41/2024/QH15 và Nghị định 158/2025/NĐ-CP: khu vực Tư nhân tính bình quân toàn bộ quá trình; khu vực Nhà nước tham gia trước năm 2025 tính bình quân 5 đến 20 năm cuối trước khi nghỉ hưu."
                     />
                   </div>
                   {renderConfirmedNote('tour-step-sector')}
@@ -1126,8 +1127,10 @@ export const InputPanel: React.FC<InputPanelProps> = ({
                       label="Mức lương đóng gốc"
                       value={salaryMil}
                       min={2}
-                      max={46.8}
+                      max={CONTRIBUTION_CEILING_MILLION}
                       step={0.5}
+                      minLabel="2,0 triệu ₫"
+                      maxLabel="50,6 triệu ₫ (trần 07/2026)"
                       displayValue={formatMillionVnd(stage.monthlySalaryVnd, 1)}
                       onChange={(val) =>
                         handleStageUpdate(stage.id, {
@@ -1172,7 +1175,7 @@ export const InputPanel: React.FC<InputPanelProps> = ({
             subLabel="Tham chiếu TB Việt Nam: 74,7 tuổi"
             tooltip={{
               meaning:
-                'Mốc tuổi giả định dùng để tổng kết toàn bộ số tiền lương hưu bạn nhận được đến cuối đời so với phương án rút một lần. Mặc định tham chiếu tuổi thọ trung bình Việt Nam hiện nay là 74,7 tuổi (Nam 72,3; Nữ 77,3), trong khi số năm sống khỏe mạnh đạt 65,5 năm.',
+                'Mốc tuổi giả định dùng để tổng kết toàn bộ số tiền lương hưu bạn nhận được đến cuối đời so với phương án rút một lần. Theo Tổng cục Thống kê & Bộ Y tế (2024–2025), tuổi thọ TB Việt Nam đạt 74,7 tuổi (Nam 72,3; Nữ 77,3), trong đó số năm sống khỏe mạnh là 65,5 năm (WHO).',
               whyItExists:
                 'Lương hưu chi trả suốt đời nên sống càng lâu tổng giá trị nhận được càng vượt trội, đặc biệt trong khoảng 9,2 năm cuối đời khi chi phí y tế tăng cao.',
             }}

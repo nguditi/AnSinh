@@ -40,7 +40,7 @@ export const TOUR_STEPS: TourStepConfig[] = [
     id: 'tour-step-profile',
     title: '1. Xác nhận Giới tính & Năm sinh',
     description:
-      'Hai thông số này quyết định tuổi nghỉ hưu chuẩn theo lộ trình và số năm đóng để đạt trần 75% (Nam 35 năm, Nữ 30 năm). Khi chỉnh năm sinh, năm bắt đầu đi làm sẽ tự gợi ý theo tuổi 21.',
+      'Theo Điều 169 Bộ luật Lao động, Nghị định 135/2020/NĐ-CP và Điều 66 Luật BHXH 2024, hai thông số này quyết định tuổi nghỉ hưu chuẩn và số năm đóng để đạt trần 75% (Nam 35 năm, Nữ 30 năm). Khi chỉnh năm sinh, năm bắt đầu đi làm sẽ tự gợi ý theo tuổi 21.',
     actionHint: 'Chọn Nam / Nữ và kéo thanh Năm sinh đúng với hồ sơ của bạn.',
     dockSide: 'right',
     getCurrentValueLabel: (params, result) =>
@@ -56,7 +56,7 @@ export const TOUR_STEPS: TourStepConfig[] = [
     id: 'tour-step-enrollment',
     title: '2. Xác nhận mốc tham gia lần đầu',
     description:
-      'Theo Điều 70 Luật Bảo hiểm xã hội năm 2024, người tham gia lần đầu từ 01/07/2025 trở đi không còn được rút một lần sau 12 tháng nghỉ việc thông thường (trừ 4 trường hợp đặc biệt).',
+      'Theo Điều 70 Luật Bảo hiểm xã hội số 41/2024/QH15, người tham gia lần đầu từ 01/07/2025 trở đi không còn được rút một lần sau 12 tháng nghỉ việc thông thường (trừ 4 trường hợp đặc biệt).',
     actionHint: 'Xác nhận bạn bắt đầu đóng trước hay từ ngày 01/07/2025.',
     dockSide: 'right',
     getCurrentValueLabel: (params) =>
@@ -68,7 +68,7 @@ export const TOUR_STEPS: TourStepConfig[] = [
     id: 'tour-step-salary',
     title: '3. Nhập mức lương đóng bảo hiểm hiện tại',
     description:
-      'Đây là mức lương tháng làm căn cứ trích đóng trên hợp đồng lao động (mức trần tối đa 46,8 triệu ₫/tháng). Nếu lương qua các thời kỳ thay đổi nhiều, bạn có thể chuyển sang tab "Theo từng giai đoạn".',
+      'Đây là mức lương tháng làm căn cứ trích đóng trên hợp đồng lao động (mức trần tối đa từ 01/07/2026 là 50,6 triệu ₫/tháng = 20 × 2,53 triệu đ theo Khoản 1 Điều 31 Luật BHXH 2024 và Nghị định 161/2026/NĐ-CP). Nếu lương qua các thời kỳ thay đổi nhiều, bạn có thể chuyển sang tab "Theo từng giai đoạn".',
     actionHint: 'Kéo thanh trượt hoặc nhấn nút − / + để đặt mức lương đóng.',
     dockSide: 'right',
     getCurrentValueLabel: (params) =>
@@ -78,7 +78,7 @@ export const TOUR_STEPS: TourStepConfig[] = [
     id: 'tour-step-tenure',
     title: '4. Điền tổng thời gian đóng & Năm bắt đầu',
     description:
-      'Từ 01/07/2025, chỉ cần đóng từ đủ 15 năm là đủ điều kiện hưởng lương hưu. Hệ thống sẽ tự tính ra năm ngừng đóng, số năm bảo lưu chờ hưu hoặc số tháng rút một lần (1,5 tháng trước 2014; 2,0 tháng từ 2014).',
+      'Theo Điều 64 và Điều 70 Luật BHXH 41/2024/QH15, từ 01/07/2025 chỉ cần đóng từ đủ 15 năm là đủ điều kiện hưởng lương hưu. Hệ thống sẽ tự tính năm ngừng đóng, thời gian bảo lưu chờ hưu hoặc số tháng rút một lần (1,5 tháng trước 2014; 2,0 tháng từ 2014).',
     actionHint: 'Điều chỉnh Tổng thời gian đóng và Năm bắt đầu tham gia.',
     dockSide: 'right',
     getCurrentValueLabel: (_params, result) =>
@@ -94,7 +94,7 @@ export const TOUR_STEPS: TourStepConfig[] = [
     id: 'tour-step-sector',
     title: '5. Chọn khu vực làm việc & Tăng lương thực tế',
     description:
-      'Khu vực Tư nhân tính bình quân toàn bộ quá trình đóng; khu vực Nhà nước (tham gia trước 2025) tính bình quân 5–20 năm cuối. Hệ số trượt giá Công văn 340 được tự động áp dụng để quy đổi lương quá khứ.',
+      'Theo Điều 72 Luật BHXH 41/2024/QH15 và Nghị định 158/2025/NĐ-CP: khu vực Tư nhân tính bình quân toàn bộ quá trình; khu vực Nhà nước (tham gia trước 2025) tính bình quân 5–20 năm cuối. Hệ số trượt giá Công văn 340/BHXH-CSXH được tự động áp dụng để quy đổi lương quá khứ.',
     actionHint:
       'Xác nhận khu vực Tư nhân hoặc Nhà nước và tốc độ tăng lương giai đoạn đã làm.',
     dockSide: 'right',

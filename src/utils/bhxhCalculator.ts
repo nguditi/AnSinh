@@ -1,4 +1,7 @@
-import { getSlippageCoefficient } from '../data/bhxhLegalData';
+import {
+  REFERENCE_SALARY_VND,
+  getSlippageCoefficient,
+} from '../data/bhxhLegalData';
 
 export type Gender = 'male' | 'female';
 export type WorkCondition = 'normal' | 'hazardous' | 'reduced_capacity';
@@ -204,24 +207,24 @@ export function getStateAveragingWindow(stateJoinYear: number): {
   label: string;
 } {
   if (stateJoinYear < 1995) {
-    return { years: 5, label: 'Tính bình quân 5 năm cuối (tham gia trước năm 1995)' };
+    return { years: 5, label: 'Tính bình quân 5 năm cuối (tham gia trước năm 1995 · Điều 72 Luật 41/2024)' };
   }
   if (stateJoinYear <= 2000) {
-    return { years: 6, label: 'Tính bình quân 6 năm cuối (tham gia giai đoạn 1995–2000)' };
+    return { years: 6, label: 'Tính bình quân 6 năm cuối (1995–2000 · Điều 72 Luật 41/2024)' };
   }
   if (stateJoinYear <= 2006) {
-    return { years: 8, label: 'Tính bình quân 8 năm cuối (tham gia giai đoạn 2001–2006)' };
+    return { years: 8, label: 'Tính bình quân 8 năm cuối (2001–2006 · Điều 72 Luật 41/2024)' };
   }
   if (stateJoinYear <= 2015) {
-    return { years: 10, label: 'Tính bình quân 10 năm cuối (tham gia giai đoạn 2007–2015)' };
+    return { years: 10, label: 'Tính bình quân 10 năm cuối (2007–2015 · Điều 72 Luật 41/2024)' };
   }
   if (stateJoinYear <= 2019) {
-    return { years: 15, label: 'Tính bình quân 15 năm cuối (tham gia giai đoạn 2016–2019)' };
+    return { years: 15, label: 'Tính bình quân 15 năm cuối (2016–2019 · Điều 72 Luật 41/2024)' };
   }
   if (stateJoinYear <= 2024) {
-    return { years: 20, label: 'Tính bình quân 20 năm cuối (tham gia giai đoạn 2020–2024)' };
+    return { years: 20, label: 'Tính bình quân 20 năm cuối (2020–2024 · Điều 72 Luật 41/2024)' };
   }
-  return { years: null, label: 'Tính bình quân toàn bộ quá trình (tham gia từ năm 2025)' };
+  return { years: null, label: 'Tính bình quân toàn bộ quá trình (tham gia từ năm 2025 · Điều 72 Luật 41/2024)' };
 }
 
 /**
@@ -361,7 +364,7 @@ export function runSimulation(params: SimulationParams): SimulationResult {
   let mbqtlVnd = 0;
   let averageRawSalaryVnd = 0;
   let stateAveragingWindowLabel =
-    'Tính bình quân toàn bộ quá trình (khu vực Tư nhân)';
+    'Tính bình quân toàn bộ quá trình (khu vực Tư nhân · Khoản 2 Điều 72 Luật 41/2024)';
 
   if (records.length > 0 && totalMonths > 0) {
     const totalRawSum = records.reduce((acc, r) => acc + r.rawSalary * r.months, 0);
@@ -515,8 +518,8 @@ export function runSimulation(params: SimulationParams): SimulationResult {
   const maxChartAge = Math.max(92, Math.ceil(params.lifeExpectancy), retireAgeRounded + 10);
   const cashflowCurve: YearlyCashflowPoint[] = [];
 
-  // Giá trị quy đổi tham khảo của thẻ Bảo hiểm y tế miễn phí (mức chi trả 95% chi phí khám chữa bệnh)
-  const annualBhytBase = 2_340_000 * 0.045 * 12;
+  // Giá trị quy đổi tham khảo của thẻ Bảo hiểm y tế (4,5% × mức tham chiếu 2.530.000 đ/tháng từ 01/07/2026 theo NĐ 161/2026/NĐ-CP)
+  const annualBhytBase = REFERENCE_SALARY_VND * 0.045 * 12;
 
   let breakEvenYearsFromRetireNominal: number | null = null;
   let breakEvenYearsFromStopNominal: number | null = null;

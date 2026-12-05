@@ -1,21 +1,35 @@
 import React from 'react';
+import { ExternalLink, Scale } from 'lucide-react';
 import {
   SimulationParams,
   SimulationResult,
   formatNumberVi,
   formatVnd,
 } from '../utils/bhxhCalculator';
+import { CONTRIBUTION_CEILING_MILLION, FUNERAL_GRANT_VND, REFERENCE_SALARY_VND } from '../data/bhxhLegalData';
+import type { ReferenceTab } from './LegalReferenceSection';
 
 interface ResultsComparisonTableProps {
   params: SimulationParams;
   result: SimulationResult;
+  onOpenLegalTab?: (tab: ReferenceTab) => void;
+}
+
+interface LegalRefMeta {
+  citation: string;
+  internalTab?: ReferenceTab;
+  internalLabel?: string;
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
   params,
   result,
+  onOpenLegalTab,
 }) => {
   const retireAgeRounded = Math.round(result.actualRetireAgeDecimal);
+  const annualBhytRefVnd = Math.round(REFERENCE_SALARY_VND * 0.045 * 12);
 
   const voidCell = (reason: string) => (
     <div className="flex flex-wrap items-baseline gap-1.5 text-slate-400">
@@ -29,6 +43,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
     pensionVal: React.ReactNode;
     lumpSumVal: React.ReactNode;
     note: React.ReactNode;
+    legalRef: LegalRefMeta;
   }[] = [
     {
       metric: 'Thời gian đóng bảo hiểm quy đổi',
@@ -79,6 +94,13 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </span>
       ),
       note: 'Quy tắc làm tròn tháng lẻ: từ 1–6 tháng tính là 0,5 năm; từ 7–11 tháng tính là 1 năm.',
+      legalRef: {
+        citation: 'Khoản 6 Điều 66 & Khoản 3 Điều 70 Luật BHXH 41/2024/QH15',
+        internalTab: 'citations',
+        internalLabel: 'Xem văn bản ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
     {
       metric: 'Mức bình quân tiền lương đóng bảo hiểm xã hội',
@@ -103,9 +125,17 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
           <span className="font-sans text-[13px] font-bold text-slate-900 tabular-nums">
             ×{result.effectiveSlippageMultiplier.toFixed(2)}
           </span>{' '}
-          (quy đổi lương quá khứ lúc chốt hồ sơ).
+          (trần đóng từ 01/07/2026: {formatNumberVi(CONTRIBUTION_CEILING_MILLION, 1)} triệu ₫/tháng).
         </>
       ),
+      legalRef: {
+        citation:
+          'Điều 31 & Điều 72 Luật 41/2024/QH15 · NĐ 158/2025 · NĐ 161/2026 · CV 340/BHXH-CSXH',
+        internalTab: 'slippage',
+        internalLabel: 'Bảng trượt giá 2026 ↓',
+        externalUrl: 'https://dichvucong.baohiemxahoi.gov.vn',
+        externalLabel: 'BHXH Việt Nam',
+      },
     },
     {
       metric: 'Mốc ngừng đóng và thời gian chờ nghỉ hưu',
@@ -156,6 +186,14 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         : result.stoppedEarlyBeforeRetirement
         ? 'Khi ngừng đóng trước tuổi hưu, tiền rút một lần được nhận sớm để sinh lãi, còn lương hưu phải chờ đủ tuổi mới bắt đầu chi trả.'
         : 'Người lao động đóng liên tục cho đến khi đủ hoặc vượt tuổi nghỉ hưu theo quy định.',
+      legalRef: {
+        citation:
+          'Điều 64 Luật BHXH 41/2024/QH15 · Điều 169 Bộ luật Lao động 45/2019 · NĐ 135/2020/NĐ-CP',
+        internalTab: 'roadmap',
+        internalLabel: 'Lộ trình tuổi hưu ↓',
+        externalUrl: 'https://chinhphu.vn',
+        externalLabel: 'chinhphu.vn',
+      },
     },
     {
       metric: 'Điều kiện hưởng theo Luật Bảo hiểm xã hội năm 2024',
@@ -182,6 +220,13 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </span>
       ),
       note: result.lumpSumEligibilityNote,
+      legalRef: {
+        citation: 'Điều 64 & Khoản 1 Điều 70 Luật BHXH 41/2024/QH15 · NĐ 158/2025/NĐ-CP',
+        internalTab: 'citations',
+        internalLabel: 'Xem điều luật ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
     {
       metric: 'Công thức và tỷ lệ tính mức hưởng',
@@ -221,8 +266,15 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </span>
       ),
       note: result.isUnderOneYearRule
-        ? 'Áp dụng cho người đóng chưa đủ 1 năm.'
-        : 'Mỗi năm trước 2014 tính 1,5 tháng lương bình quân; mỗi năm từ 2014 trở đi tính 2,0 tháng lương bình quân.',
+        ? 'Áp dụng cho người đóng chưa đủ 1 năm (tối đa 2 tháng lương bình quân).'
+        : 'Hưu: Nữ 45% (15 năm), Nam 45% (20 năm), +2%/năm đến tối đa 75%. Rút 1 lần: 1,5 tháng trước 2014; 2,0 tháng từ 2014.',
+      legalRef: {
+        citation: 'Khoản 1, 2, 3 Điều 66 & Khoản 2 Điều 70 Luật BHXH 41/2024/QH15',
+        internalTab: 'citations',
+        internalLabel: 'Xem điều luật ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
     {
       metric: 'Số tiền nhận tại thời điểm giải quyết chế độ',
@@ -257,6 +309,13 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         ) : (
           'Lương hưu được chi trả đều đặn hằng tháng suốt đời.'
         ),
+      legalRef: {
+        citation: 'Điều 66, Điều 68 & Điều 70 Luật 41/2024/QH15 · Công văn 340/BHXH-CSXH',
+        internalTab: 'slippage',
+        internalLabel: 'Bảng trượt giá 2026 ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
     {
       metric: 'Trợ cấp một lần khi đóng vượt mức trần 75%',
@@ -272,7 +331,14 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
       lumpSumVal: <span className="text-slate-400">Không áp dụng</span>,
       note: `Mức trần ${
         params.gender === 'female' ? '30 năm đối với nữ' : '35 năm đối với nam'
-      }: mỗi năm vượt trước tuổi hưu hưởng 0,5 tháng; sau tuổi hưu hưởng 2,0 tháng lương bình quân.`,
+      }: mỗi năm vượt trước tuổi hưu hưởng 0,5 tháng; từ đủ tuổi hưu trở đi hưởng 2,0 tháng lương bình quân.`,
+      legalRef: {
+        citation: 'Khoản 1, 2 Điều 68 Luật BHXH 41/2024/QH15',
+        internalTab: 'citations',
+        internalLabel: 'Xem điều luật ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
     {
       metric: 'Khả năng hòa vốn (Lương hưu vượt Rút một lần)',
@@ -315,6 +381,12 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         <span className="text-slate-500">Không phát sinh điểm hòa vốn</span>
       ),
       note: result.breakEvenExplanation,
+      legalRef: {
+        citation:
+          'So sánh dòng tiền tích lũy · Tham chiếu điều chỉnh hưu Điều 67 Luật 41/2024',
+        internalTab: 'pensionHistory',
+        internalLabel: 'Lịch sử tăng lương hưu ↓',
+      },
     },
     {
       metric: result.eligibleForPension
@@ -340,8 +412,16 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         </>
       ),
       note: result.eligibleForPension
-        ? `Tính dựa trên giả định điều chỉnh tăng lương hưu sau khi nghỉ hưu ${formatNumberVi(params.pensionIndexationRate, 1)}%/năm (Điều 67 Luật 2024, khác với hệ số trượt giá lúc xét hồ sơ) và lãi suất đầu tư tiền rút một lần ${formatNumberVi(params.referenceYieldRate, 1)}%/năm.`
+        ? `Tính theo mức tăng lương hưu sau khi nghỉ ${formatNumberVi(params.pensionIndexationRate, 1)}%/năm, lãi đầu tư tiền rút 1 lần ${formatNumberVi(params.referenceYieldRate, 1)}%/năm và tuổi thọ tham chiếu Việt Nam (74,7 tuổi).`
         : 'Hiển thị đúng số tiền rút một lần gốc thực nhận. Chỉ khi đủ 15 năm để có phương án lương hưu, hệ thống mới giả định gửi lãi đến cuối đời để đối chiếu.',
+      legalRef: {
+        citation:
+          'Điều 67 Luật 41/2024/QH15 · NĐ 162/2026/NĐ-CP · Tổng cục Thống kê & Bộ Y tế',
+        internalTab: 'pensionHistory',
+        internalLabel: 'Lịch sử tăng hưu 2015–2026 ↓',
+        externalUrl: 'https://chinhphu.vn',
+        externalLabel: 'chinhphu.vn',
+      },
     },
     {
       metric: 'Quyền lợi Bảo hiểm y tế và chế độ tử tuất đi kèm',
@@ -355,7 +435,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
           <span className="font-sans text-sm sm:text-[15px] font-bold text-teal-800 tabular-nums">
             {formatVnd(result.totalBhytValueAtLifeExpectancy)}
           </span>
-          ) kèm trợ cấp mai táng và tử tuất
+          ) kèm trợ cấp mai táng ({formatVnd(FUNERAL_GRANT_VND)}) và tử tuất
         </span>
       ) : (
         voidCell('Không được cấp thẻ Bảo hiểm y tế hưu trí')
@@ -365,7 +445,15 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
           Phải tự mua Bảo hiểm y tế hộ gia đình · Không còn quyền hưởng chế độ tử tuất
         </span>
       ),
-      note: 'Người đang hưởng lương hưu được cấp thẻ Bảo hiểm y tế miễn phí trọn đời với mức chi trả 95% chi phí khám chữa bệnh.',
+      note: `Người hưởng lương hưu được cấp thẻ Bảo hiểm y tế miễn phí trọn đời (chi trả 95% chi phí khám chữa bệnh; mức tham chiếu tự đóng tham khảo từ 01/07/2026 là ${formatVnd(annualBhytRefVnd)}/năm = 4,5% × ${formatVnd(REFERENCE_SALARY_VND)}) kèm trợ cấp mai táng 10 lần mức tham chiếu (${formatVnd(FUNERAL_GRANT_VND)}) và trợ cấp tuất.`,
+      legalRef: {
+        citation:
+          'Luật BHYT sửa đổi 51/2024/QH15 · Điều 84, 85, 86 Luật 41/2024 · NĐ 161/2026/NĐ-CP',
+        internalTab: 'citations',
+        internalLabel: 'Xem văn bản ↓',
+        externalUrl: 'https://vbpl.vn',
+        externalLabel: 'vbpl.vn',
+      },
     },
   ];
 
@@ -380,7 +468,7 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
             Bảng đối chiếu chi tiết kết quả & công thức pháp lý
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Số liệu cập nhật trực tiếp theo Công văn 340/BHXH-CSXH (năm 2026) và Luật Bảo hiểm xã hội số 41/2024/QH15
+            Số liệu cập nhật theo Luật BHXH 41/2024/QH15, Công văn 340/BHXH-CSXH (2026) và Nghị định 161/2026/NĐ-CP (từ 01/07/2026)
           </p>
         </div>
         <div className="text-xs text-slate-600 whitespace-nowrap">
@@ -395,19 +483,19 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-              <th className="py-3 px-4 sm:px-6 w-[23%]">Chỉ tiêu so sánh</th>
+              <th className="py-3 px-4 sm:px-6 w-[22%]">Chỉ tiêu so sánh</th>
               <th
-                className={`py-3 px-4 w-[25%] ${
+                className={`py-3 px-4 w-[24%] ${
                   result.eligibleForPension ? 'text-teal-800' : 'text-slate-400'
                 }`}
               >
                 Phương án nhận Lương hưu
                 {!result.eligibleForPension && ' (Chưa đủ 15 năm)'}
               </th>
-              <th className="py-3 px-4 w-[24%] text-amber-800">
+              <th className="py-3 px-4 w-[23%] text-amber-800">
                 Phương án rút một lần
               </th>
-              <th className="py-3 px-4 sm:px-6 w-[28%]">Căn cứ & Giải thích</th>
+              <th className="py-3 px-4 sm:px-6 w-[31%]">Căn cứ & Giải thích</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-sm">
@@ -429,8 +517,34 @@ export const ResultsComparisonTable: React.FC<ResultsComparisonTableProps> = ({
                 <td className="py-3.5 px-4 text-[13px] leading-relaxed">
                   {row.lumpSumVal}
                 </td>
-                <td className="py-3.5 px-4 sm:px-6 text-xs text-slate-600 leading-relaxed">
-                  {row.note}
+                <td className="py-3.5 px-4 sm:px-6 text-xs text-slate-600 leading-relaxed space-y-2">
+                  <div>{row.note}</div>
+                  <div className="pt-1.5 border-t border-slate-100 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
+                      <Scale className="w-3 h-3 text-teal-700 shrink-0" />
+                      {row.legalRef.citation}
+                    </span>
+                    {row.legalRef.internalTab && onOpenLegalTab && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLegalTab(row.legalRef.internalTab!)}
+                        className="font-semibold text-teal-700 hover:text-teal-900 hover:underline whitespace-nowrap cursor-pointer"
+                      >
+                        {row.legalRef.internalLabel ?? 'Xem căn cứ ↓'}
+                      </button>
+                    )}
+                    {row.legalRef.externalUrl && (
+                      <a
+                        href={row.legalRef.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 font-medium text-slate-500 hover:text-teal-800 hover:underline whitespace-nowrap"
+                      >
+                        {row.legalRef.externalLabel ?? 'Tra cứu'}
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}

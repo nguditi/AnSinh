@@ -164,9 +164,13 @@ export function App() {
     setParams(DEFAULT_PARAMS);
   };
 
-  const handleViewPensionHistory = () => {
-    setLegalTab('pensionHistory');
+  const handleOpenLegalTab = (tab: ReferenceTab) => {
+    setLegalTab(tab);
     document.getElementById('legal-reference')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleViewPensionHistory = () => {
+    handleOpenLegalTab('pensionHistory');
   };
 
   const handleExportCsv = () => {
@@ -276,6 +280,8 @@ export function App() {
               <span aria-hidden="true">·</span>
               <span>Công văn 340/BHXH-CSXH (2026)</span>
               <span aria-hidden="true">·</span>
+              <span>Nghị định 161 & 162/2026/NĐ-CP</span>
+              <span aria-hidden="true">·</span>
               <span>Nghị định 135/2020/NĐ-CP</span>
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance max-w-3xl">
@@ -318,7 +324,11 @@ export function App() {
         </div>
 
         {/* Full-Width Detailed Comparison Table */}
-        <ResultsComparisonTable params={params} result={result} />
+        <ResultsComparisonTable
+          params={params}
+          result={result}
+          onOpenLegalTab={handleOpenLegalTab}
+        />
 
         {/* Legal References, Lookup Tables & Disclaimer */}
         <LegalReferenceSection activeTab={legalTab} onTabChange={setLegalTab} />
@@ -341,7 +351,7 @@ export function App() {
       <footer className="border-t border-slate-200 bg-white mt-12 pb-20 lg:pb-0">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            AnSinh BHXH · Công cụ mô phỏng tham khảo dựa trên Luật BHXH số 41/2024/QH15 và Công văn 340/BHXH-CSXH năm 2026.
+            AnSinh BHXH · Công cụ mô phỏng tham khảo dựa trên Luật BHXH số 41/2024/QH15, Công văn 340/BHXH-CSXH và Nghị định 161, 162/2026/NĐ-CP.
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a

@@ -6,6 +6,17 @@ export interface SlippageCoefficientRow {
 }
 
 /**
+ * Mức lương cơ sở / mức tham chiếu đóng & hưởng Bảo hiểm xã hội:
+ * - Giai đoạn 01/07/2024 – 30/06/2026: 2.340.000 đ/tháng (NĐ 73/2024/NĐ-CP) ⇒ Trần đóng 20 lần = 46.800.000 đ/tháng.
+ * - Từ ngày 01/07/2026: 2.530.000 đ/tháng (NĐ 161/2026/NĐ-CP) ⇒ Trần đóng 20 lần (Khoản 1 Điều 31 Luật 41/2024/QH15) = 50.600.000 đ/tháng.
+ */
+export const REFERENCE_SALARY_PRE_2026_07_VND = 2_340_000;
+export const REFERENCE_SALARY_VND = 2_530_000;
+export const CONTRIBUTION_CEILING_VND = REFERENCE_SALARY_VND * 20;
+export const CONTRIBUTION_CEILING_MILLION = 50.6;
+export const FUNERAL_GRANT_VND = REFERENCE_SALARY_VND * 10;
+
+/**
  * Bảng hệ số trượt giá tiền lương, thu nhập tháng đã đóng BHXH
  * Áp dụng cho năm 2026 theo Công văn 340/BHXH-CSXH (ngày 03/02/2026).
  */
@@ -161,6 +172,15 @@ export const LEGAL_CITATIONS: LegalDocumentCitation[] = [
     url: 'https://dichvucong.baohiemxahoi.gov.vn',
   },
   {
+    code: 'Nghị định 161/2026/NĐ-CP & Điều 31 Luật 41/2024',
+    title: 'Mức lương cơ sở, mức tham chiếu & mức trần đóng BHXH từ 01/07/2026',
+    effective: 'Áp dụng từ 01/07/2026',
+    summary:
+      'Tăng mức lương cơ sở (áp dụng làm mức tham chiếu theo Luật BHXH 2024) từ 2.340.000 đ lên 2.530.000 đ/tháng; nâng mức trần tiền lương tháng làm căn cứ đóng bắt buộc (20 lần mức tham chiếu) từ 46,8 triệu đ lên 50,6 triệu đ/tháng và trợ cấp mai táng (10 lần mức tham chiếu) lên 25,3 triệu đ.',
+    sourceName: 'Cổng Thông tin điện tử Chính phủ',
+    url: 'https://chinhphu.vn',
+  },
+  {
     code: 'Nghị định 162/2026/NĐ-CP & Điều 67 Luật 41/2024',
     title: 'Điều chỉnh tăng lương hưu, trợ cấp bảo hiểm xã hội hằng năm',
     effective: 'Áp dụng từ 01/07/2026',
@@ -168,6 +188,15 @@ export const LEGAL_CITATIONS: LegalDocumentCitation[] = [
       'Tăng thêm 8% trên mức lương hưu tháng 6/2026 cho người đang hưởng trước 01/07/2026 và nâng mức sàn hỗ trợ người nghỉ hưu trước năm 1995 lên 3.800.000 đ/tháng; cụ thể hóa nguyên tắc điều chỉnh dựa trên chỉ số giá tiêu dùng và tăng trưởng kinh tế.',
     sourceName: 'Cổng Thông tin điện tử Chính phủ',
     url: 'https://chinhphu.vn',
+  },
+  {
+    code: 'Luật số 51/2024/QH15',
+    title: 'Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm y tế',
+    effective: 'Hiệu lực từ 01/07/2025',
+    summary:
+      'Người đang hưởng lương hưu hằng tháng được cơ quan Bảo hiểm xã hội đóng Bảo hiểm y tế (mức đóng 4,5%) và được quỹ thanh toán 95% chi phí khám chữa bệnh đúng phạm vi quyền lợi.',
+    sourceName: 'Cơ sở dữ liệu quốc gia về VBPL',
+    url: 'https://vbpl.vn',
   },
 ];
 
